@@ -410,9 +410,9 @@
 </ul>
 </article>
 <article class="handoff">
-<p class="route"><span class="pill" translate="no" style="--c: var(--gen)">Song spec</span><span class="arrow">→</span><span class="pill" translate="no" style="--c: var(--ss)">Spec to Suno</span><span class="arrow">→</span><span class="pill" translate="no" style="--c: var(--gen)">Suno</span></p>
-<h3>Your song, sent to Suno</h3>
-<p>Two ways to send a song spec to Suno. Both read your song spec, let you adjust Suno’s settings, show the exact request, and send it to your own Suno account.</p>
+<p class="route"><span class="pill" translate="no" style="--c: var(--gen)">Song spec</span><span class="arrow">→</span><span class="pill" translate="no" style="--c: var(--ss)">Spec to Suno</span><span class="arrow">→</span><span class="pill" translate="no" style="--c: var(--gen)">Suno or Mozart AI</span></p>
+<h3>Your song, sent to Suno or Mozart AI</h3>
+<p>Two ways to send a song spec to Suno. Both read your song spec, let you adjust Suno’s settings, show the exact request, and send it to your own Suno account. The hosted site can also send it to Mozart AI.</p>
 <div class="ways">
 <div class="way">
 <h4>In your own Claude</h4>
@@ -422,13 +422,20 @@
 <div class="way">
 <h4>On the hosted site (experimental)</h4>
 <p>The <a href="https://suno-oauth-poc.pcarenza.workers.dev/" target="_blank" rel="noopener">hosted Spec to Suno</a> is a web page run by the owner. You press <b>Connect Suno</b> and sign in on Suno’s own page; the site never sees your password. No Claude needed.</p>
-<p class="need"><b>You need:</b> just a Suno account, in your browser. It is a proof of concept: sign-in and loops are confirmed, while songs, covers and in-page playback are only partly confirmed.</p>
+<p>Switch the site bar to <b>Mozart</b> to send the same song spec to Mozart AI instead, signing in on Mozart’s own page. Both can stay connected at once, and a song that’s still being made keeps going if you switch.</p>
+<ul>
+<li><b>Songs:</b> sends GP Blueprint’s <b>Mozart AI style</b> as the Hans&nbsp;2.0 prompt (or Style when there isn’t one), with your lyrics and title. One request makes 2 songs for 25 credits, shown before you send.</li>
+<li><b>Loops from stems:</b> tick Loop and pick stems from GP Blueprint’s stem prompts. Each becomes its own Mozart loop with your tempo, key and bar length.</li>
+<li><b>Listen and download:</b> Mozart songs play right on the page, with cover art, and download as MP3, WAV, FLAC or M4A.</li>
+<li><b>Edit before sending:</b> the prompt, lyrics and each stem prompt are editable in the review, with live character counts.</li>
+</ul>
+<p class="need"><b>You need:</b> a Suno or Mozart AI account (Mozart’s Creator plan or above to make songs), in your browser. It is a proof of concept: Suno sign-in and loops are confirmed, as are Mozart sign-in and sending a song; covers, stem loops and Mozart playback are not fully confirmed yet.</p>
 </div>
 </div>
 <ol>
 <li>In any tool’s Song spec panel, press <b>Download</b>.</li>
 <li>Pick a way on <a href="songspec/spec-to-suno/">Get Spec to Suno</a>, or open the <a href="https://suno-oauth-poc.pcarenza.workers.dev/" target="_blank" rel="noopener">hosted Spec to Suno</a> (opens in a new tab).</li>
-<li>Choose your song spec, check the request, then <b>Send to Suno</b>.</li>
+<li>Choose your song spec, check the request, then <b>Send to Suno</b> (or <b>Send to Mozart</b> on the hosted site).</li>
 </ol>
 </article>
 </div>
@@ -554,7 +561,7 @@
         <p>Like a blend? Take it to Suno as a loop. Randomash writes a song spec for a sound, not a full song: always instrumental, with your tempo, key and the prompt as its loop description.</p>
         <ol>
           <li>In Randomash, pick a mix and press <b>Download song spec (loop)</b>.</li>
-          <li>Give the file to <a href="songspec/spec-to-suno/">Spec to Suno</a>, either in your own Claude or on the <a href="https://suno-oauth-poc.pcarenza.workers.dev/" target="_blank" rel="noopener">hosted Spec to Suno</a> (sign in with Suno).</li>
+          <li>Give the file to <a href="songspec/spec-to-suno/">Spec to Suno</a>, either in your own Claude or on the <a href="https://suno-oauth-poc.pcarenza.workers.dev/" target="_blank" rel="noopener">hosted Spec to Suno</a> (sign in with Suno, or with Mozart AI to make the loop there).</li>
           <li>Check the request and make the loop.</li>
         </ol>
       </article>
