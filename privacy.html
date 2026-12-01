@@ -53,7 +53,7 @@
 <main id="main">
   <a class="back" href="./">← All tools</a>
   <h1>Privacy &amp; credits</h1>
-  <p class="meta">Last updated: <time datetime="2026-11-24">November 24, 2026</time></p>
+  <p class="meta">Last updated: <time datetime="2026-12-01">December 1, 2026</time></p>
   <p>This page covers every tool at <code translate="no">gp-songtools.github.io</code>: the tools menu, Lyricpad, GP Blueprint (formerly Suno Style Creator), Earprint, GP Mastering, AuraLyrics Studio, Randomash, Idea Wizard, GP Producer, Framecut and Spec to Suno. None of the tools has accounts, a server of its own or a database; the one exception is the optional hosted Spec to Suno, described below. Your songs, lyrics, audio and settings stay in your own browser unless you choose a feature that sends them somewhere, as described below.</p>
 
   <nav class="toc" aria-label="On this page">
@@ -136,6 +136,8 @@
     <li><b>Dry run</b> is on by default: it shows the request and its cost and sends nothing.</li>
     <li><b>Generating:</b> with Dry run off, when you press Generate, the prompt and your settings (tempo, key, seed and so on) go from your browser directly to Google’s Gemini API under your own key, and the music comes back. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google’s privacy policy</a> and the <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Gemini API terms</a> apply. Google marks generated music with its SynthID watermark.</li>
     <li><b>Song spec download:</b> made in your browser from your mix and prompt, and saved to your device. Nothing is sent.</li>
+    <li><b>Find similar songs (optional):</b> when you press it, your genres, mood, tempo and key go to Google’s Gemini API under your own key, and Gemini names a few real songs. Those songs’ artists and titles are then sent to <a href="https://musicatlas.ai/" target="_blank" rel="noopener">MusicAtlas</a> through the same Cloudflare Workers relay GP Blueprint uses, which forwards the request and stores nothing.</li>
+    <li><b>Previews:</b> pressing Preview on a similar song loads Spotify’s player (or YouTube’s, when there’s no Spotify link) in the page, so Spotify or Google sees that visit and applies its own cookies and privacy policy. Nothing loads until you click.</li>
     <li><b>Stem splitting (optional):</b> runs on your device with GP Mastering’s splitter, which downloads its models from this site the first time.</li>
     <li><b>Stored on your device:</b> your history, clips and trims in this browser’s database, your settings and your balance estimate in browser storage, and your key only if you tick “Remember key”. If you choose an output folder (Chrome or Edge), runs are also saved there, on your own disk.</li>
     <li><b>Downloads:</b> fonts load from Google Fonts, which sees your IP address.</li>
@@ -242,6 +244,7 @@
   <h3>Randomash</h3>
   <ul>
     <li>Music by Google’s <a href="https://deepmind.google/models/lyria/" target="_blank" rel="noopener">Lyria&nbsp;3</a> models through the Gemini API.</li>
+    <li>Similar songs from <a href="https://musicatlas.ai/" target="_blank" rel="noopener">MusicAtlas</a>; previews in Spotify’s and YouTube’s own embedded players.</li>
     <li>Stem splitting by GP Mastering’s splitter, with the MDX-Net models and ONNX Runtime Web credited under GP Mastering above.</li>
     <li>The <a href="https://fonts.google.com/specimen/Instrument+Sans" target="_blank" rel="noopener">Instrument Sans</a> font (SIL Open Font License), served by Google Fonts.</li>
   </ul>
