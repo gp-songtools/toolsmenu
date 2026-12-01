@@ -458,7 +458,6 @@ test('validate: video sequence warnings', () => {
 test('toolName: framecut and gp-producer', () => {
   assert.strictEqual(S.toolName('framecut'), 'Framecut');
   assert.strictEqual(S.toolName('gp-producer'), 'GP Producer');
-  assert.strictEqual(S.VERSION, '1.2.0');
 });
 
 // ---------- drive_folder (library 1.2.0) ----------
@@ -505,6 +504,31 @@ test('title: the person may set it too', () => {
   S.setSetting(d, 'title', 'Mine', { by: 'person' });
   assert.strictEqual(S.setting(d, 'title'), 'Mine');
   assert.throws(() => S.setSetting(d, 'title', 'x', { by: 'earprint' }));
+});
+
+// ---------- mozart-style (library 1.3.0) ----------
+test('mozart-style: Blueprint owns it, it sits right after Style', () => {
+  assert.strictEqual(S.VERSION, '1.3.0');
+  const ids = S.SECTIONS.map((x) => x.id);
+  assert.strictEqual(ids.indexOf('mozart-style'), ids.indexOf('style') + 1);
+  assert.strictEqual(ids.indexOf('negative-style'), ids.indexOf('mozart-style') + 1);
+  const d = S.parse(mk('', sec('Style', 'x') + sec('Structure', 'y')));
+  S.setSection(d, 'mozart-style', 'hans prompt', { by: 'gp-blueprint' });
+  const t = S.serialize(d);
+  assert.ok(t.indexOf('## Style') < t.indexOf('## Mozart AI style') && t.indexOf('## Mozart AI style') < t.indexOf('## Structure'));
+  assert.strictEqual(S.section(S.parse(t), 'mozart-style').body.trim(), 'hans prompt');
+  assert.strictEqual(S.section(S.parse(t), 'style').body.trim(), 'x');
+  assert.throws(() => S.setSection(d, 'mozart-style', 'x', { by: 'lyricpad' }));
+});
+test('mozart-style: 1000-character limit names Mozart AI', () => {
+  good(mk('', sec('Mozart AI style', rep('a', 1000))));
+  const o = S.validate(S.parse(mk('', sec('Mozart AI style', rep('a', 1001))))).filter((x) => x.level === 'error');
+  assert.deepStrictEqual(o.map((x) => x.field), ['mozart-style']);
+  assert.match(o[0].message, /Mozart AI allows 1000/);
+});
+test('mozart-style: no Suno-only rules (no Style needed, negative-style still needs Style)', () => {
+  good(mk('', sec('Mozart AI style', 'warm synth pop')));
+  bad(mk('', sec('Mozart AI style', 'x') + sec('Negative style', 'no drums')), 'negative-style');
 });
 
 console.log(`\n${passed} passed, ${failed} failed`);

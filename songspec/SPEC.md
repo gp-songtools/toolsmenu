@@ -66,6 +66,7 @@ Title: Paper Lanterns
 | `## Reference (never send to Suno)` | GP Blueprint | `Artist:`, `Song:`, `YouTube:` that Blueprint analysed. **Never sent to Suno.** | — |
 | `## Analysis` | Earprint | Its "Copy for Idea Wizard" text: `Earprint analysis` then `Label: value` lines | — |
 | `## Style` | GP Blueprint | The style prompt | 1000 |
+| `## Mozart AI style` | GP Blueprint | A Hans 2.0 prompt for Mozart AI, same musical content as Style. **Never sent to Suno**; a tool that makes the song with Mozart AI sends this instead of Style | 1000 |
 | `## Negative style` | you | Styles to avoid, comma-separated | 1000 |
 | `## Structure` | GP Blueprint | A structure in the `structure-format.md` format | — |
 | `## Stems` | GP Blueprint | `group \|\| prompt` lines | — |
@@ -115,7 +116,7 @@ No dependency below is required. Every tool works the same as today when a secti
 
 | Tool | Writes | Can read | When it's there | When it's missing |
 |---|---|---|---|---|
-| GP Blueprint | Style, Structure, Stems, Reference; `bpm`, `key`, `bpm_key_by` when its "Set the song's BPM and key" option is ticked (on by default) | Idea, Lyrics, Analysis | Topic box starts from Idea's `Topic:`. Lyrics can be used as reference lyrics. Analysis is added to the prompt as reference. | You type the inputs, as now |
+| GP Blueprint | Style, Mozart AI style, Structure, Stems, Reference; `bpm`, `key`, `bpm_key_by` when its "Set the song's BPM and key" option is ticked (on by default) | Idea, Lyrics, Analysis | Topic box starts from Idea's `Topic:`. Lyrics can be used as reference lyrics. Analysis is added to the prompt as reference. | You type the inputs, as now |
 | Lyricpad | Lyrics (with tags), `title` | Structure, Idea structure, Idea | Shows "Use structure from: Idea Wizard / GP Blueprint", defaulting to the newest structure that isn't out of date. Topic/feel starts from Idea. Title starts from Idea's `Title:` when empty. | Paste a structure and type a topic, as now |
 | Idea Wizard | Idea, Idea structure | Style, Structure, Analysis | Fills its style, structure and track-analysis boxes | You paste them, as now |
 | Earprint | Analysis; `bpm`, `key`, `bpm_key_by` only when its "Also set the song's BPM and key" option is ticked (off by default) | Lyrics | Fills its lyrics box (tags stripped) | You paste lyrics, or leave them out, as now |
@@ -184,7 +185,7 @@ Framecut and GP Producer show the shared Song spec panel like the other tools. *
 ## 6. Validation
 
 - `node songspec.js validate file.songspec.md` lists every error and warning, and exits with 1 on errors.
-- Errors are anything that breaks a Suno limit or range, plus duplicate keys or sections and a wrong `schema_version`.
+- Errors are anything that breaks a Suno limit or range (or Mozart AI's, for Mozart AI style), plus duplicate keys or sections and a wrong `schema_version`.
 - Warnings are out-of-date sections, unknown keys or sections, lyrics without section tags, and `voice_id` with `instrumental: true`.
 
 ## 7. Changing the format
@@ -239,3 +240,4 @@ A tool with its own Google sign-in can hand its token to songdrive with `configu
 - **Library 1.1.0 (schema 1, additive):** added the `Timed lyrics` (Framecut) and `Video sequence` (GP Producer) sections. `schema_version` stays 1. Older copies keep these sections as unknown sections, unchanged.
 - **Library 1.2.0 (schema 1, additive):** added the `drive_folder` setting (any tool, only while empty; the person may change it), let the person set `title` as well, and added **Save to Drive** / **Open from Drive…** to the panel when `songdrive.js` is loaded. `songdrive.js` 1.0.0 is new. Older copies keep `drive_folder` as an unknown key, unchanged.
 - **songdrive 1.1.0 (additive):** `configure({ auth })` lets a tool use its own Google sign-in instead of the built-in one (`token()`, `signIn(opts)`, optional `signOut()`); new `move`, `rename`, `trash`, `findFolder(parentId, name)` and `children(folderId, {foldersOnly, filesOnly, q})`. Nothing changes for tools that don't use them. The song spec library stays 1.2.0.
+- **Library 1.3.0 (schema 1, additive):** added the `Mozart AI style` section (`mozart-style`, GP Blueprint, up to 1000 characters), right after Style. It holds a Hans 2.0 prompt for Mozart AI and is never sent to Suno; Suno-only rules (Negative style needs a Style) don't apply to it. Older copies keep it as an unknown section, unchanged.
