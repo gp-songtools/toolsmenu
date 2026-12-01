@@ -73,7 +73,7 @@ Title: Paper Lanterns
 | `## Lyrics` | Lyricpad | Complete lyrics **with section tags** (`[VERSE 1]`, `[CHORUS\|…]`), ready for Suno | 5000 |
 | `## Timed lyrics` | Framecut | The sung lines as LRC, `[mm:ss.xx] text`, in song time | — |
 | `## Video sequence` | GP Producer | One `[mm:ss.xx] clip-name` line per scene, in song time | — |
-| `## Sound` | you | A sound or loop description (`request: sound`) | 500 |
+| `## Sound` | GP Blueprint or you | A sound or loop description (`request: sound`). GP Blueprint writes an instrumental loop of the song it analysed on every run; you can type your own | 500 |
 | `## Notes` | you | Anything. No tool reads it. | — |
 
 Limits count characters as Unicode code points.
@@ -116,7 +116,7 @@ No dependency below is required. Every tool works the same as today when a secti
 
 | Tool | Writes | Can read | When it's there | When it's missing |
 |---|---|---|---|---|
-| GP Blueprint | Style, Mozart AI style, Structure, Stems, Reference; `bpm`, `key`, `bpm_key_by` when its "Set the song's BPM and key" option is ticked (on by default) | Idea, Lyrics, Analysis | Topic box starts from Idea's `Topic:`. Lyrics can be used as reference lyrics. Analysis is added to the prompt as reference. | You type the inputs, as now |
+| GP Blueprint | Style, Mozart AI style, Structure, Stems, Sound, Reference; `bpm`, `key`, `bpm_key_by` when its "Set the song's BPM and key" option is ticked (on by default) | Idea, Lyrics, Analysis | Topic box starts from Idea's `Topic:`. Lyrics can be used as reference lyrics. Analysis is added to the prompt as reference. | You type the inputs, as now |
 | Lyricpad | Lyrics (with tags), `title` | Structure, Idea structure, Idea | Shows "Use structure from: Idea Wizard / GP Blueprint", defaulting to the newest structure that isn't out of date. Topic/feel starts from Idea. Title starts from Idea's `Title:` when empty. | Paste a structure and type a topic, as now |
 | Idea Wizard | Idea, Idea structure | Style, Structure, Analysis | Fills its style, structure and track-analysis boxes | You paste them, as now |
 | Earprint | Analysis; `bpm`, `key`, `bpm_key_by` only when its "Also set the song's BPM and key" option is ticked (off by default) | Lyrics | Fills its lyrics box (tags stripped) | You paste lyrics, or leave them out, as now |
@@ -241,3 +241,4 @@ A tool with its own Google sign-in can hand its token to songdrive with `configu
 - **Library 1.2.0 (schema 1, additive):** added the `drive_folder` setting (any tool, only while empty; the person may change it), let the person set `title` as well, and added **Save to Drive** / **Open from Drive…** to the panel when `songdrive.js` is loaded. `songdrive.js` 1.0.0 is new. Older copies keep `drive_folder` as an unknown key, unchanged.
 - **songdrive 1.1.0 (additive):** `configure({ auth })` lets a tool use its own Google sign-in instead of the built-in one (`token()`, `signIn(opts)`, optional `signOut()`); new `move`, `rename`, `trash`, `findFolder(parentId, name)` and `children(folderId, {foldersOnly, filesOnly, q})`. Nothing changes for tools that don't use them. The song spec library stays 1.2.0.
 - **Library 1.3.0 (schema 1, additive):** added the `Mozart AI style` section (`mozart-style`, GP Blueprint, up to 1000 characters), right after Style. It holds a Hans 2.0 prompt for Mozart AI and is never sent to Suno; Suno-only rules (Negative style needs a Style) don't apply to it. Older copies keep it as an unknown section, unchanged.
+- **Library 1.4.0 (schema 1, additive):** GP Blueprint may now write `Sound` as well as you (it writes a loop description of the song on every run). A Sound section from a Randomash loop file is replaced by Blueprint's without asking.

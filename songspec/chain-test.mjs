@@ -30,7 +30,7 @@ const earprintHere = existsSync(join(ROOT, "earprint", "songspec.js")) || (conso
 // ---------- what each tool writes (fixed data standing in for its AI/measurement results) ----------
 
 const OWNS = {
-  "gp-blueprint": { sections: ["style", "structure", "stems", "reference"], settings: ["bpm", "key", "bpm_key_by"] },
+  "gp-blueprint": { sections: ["style", "mozart-style", "structure", "stems", "sound", "reference"], settings: ["bpm", "key", "bpm_key_by"] },
   earprint: { sections: ["analysis"], settings: ["bpm", "key", "bpm_key_by"] },
   ideawizard: { sections: ["idea", "idea-structure"], settings: [] },
   lyricpad: { sections: ["lyrics"], settings: ["title"] },
@@ -42,6 +42,7 @@ const STEPS = {
     const used = ["idea", "lyrics", "analysis"].filter((id) => S.section(doc, id));
     blueprint.specWrite(doc, {
       target: "suno", style: "Indie folk, dream pop, 89 BPM, Ab minor, soft breathy vocals. Fingerpicked guitar over warm pads.",
+      mozart: "Indie folk, wistful, fingerpicked guitar, 89 BPM, Ab minor.", sound: "Folk loop: brushed snare, fingerpicked guitar, 89 BPM, Ab minor, instrumental loop.",
       bpm: "89", key: "Ab minor", stems: [{ group: "Vocals", prompt: "Isolated Vocals stem: soft breathy lead." }],
       sections: [
         { name: "Intro", bars: "4", seconds: 11, lines: 0, rhyme: "-", meter: "-", description: "Guitar alone.", tags: "[INTRO|calm|fingerpicked guitar]" },

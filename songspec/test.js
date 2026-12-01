@@ -506,9 +506,20 @@ test('title: the person may set it too', () => {
   assert.throws(() => S.setSetting(d, 'title', 'x', { by: 'earprint' }));
 });
 
+// ---------- sound shared by Blueprint and the person (library 1.4.0) ----------
+test('sound: GP Blueprint and the person may write it, other tools may not', () => {
+  assert.strictEqual(S.VERSION, '1.4.0');
+  const d = S.parse(mk('', sec('Style', 'x')));
+  S.setSection(d, 'sound', 'dusty boom-bap loop, 90 BPM', { by: 'gp-blueprint' });
+  assert.strictEqual(S.section(S.parse(S.serialize(d)), 'sound').body.trim(), 'dusty boom-bap loop, 90 BPM');
+  assert.strictEqual(S.section(S.parse(S.serialize(d)), 'sound').by, 'gp-blueprint');
+  S.setSection(d, 'sound', 'my own loop', { by: 'person' });
+  assert.strictEqual(S.section(S.parse(S.serialize(d)), 'sound').body.trim(), 'my own loop');
+  assert.throws(() => S.setSection(d, 'sound', 'x', { by: 'lyricpad' }));
+});
+
 // ---------- mozart-style (library 1.3.0) ----------
 test('mozart-style: Blueprint owns it, it sits right after Style', () => {
-  assert.strictEqual(S.VERSION, '1.3.0');
   const ids = S.SECTIONS.map((x) => x.id);
   assert.strictEqual(ids.indexOf('mozart-style'), ids.indexOf('style') + 1);
   assert.strictEqual(ids.indexOf('negative-style'), ids.indexOf('mozart-style') + 1);
