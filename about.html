@@ -90,6 +90,7 @@
     .way p { margin: 0 0 var(--s-2); }
     .way p:last-child { margin: 0; }
     .way .need { color: var(--text); }
+    .way ul { margin: 0 0 var(--s-2); }
     .handoff li::marker { color: var(--muted); font-weight: 700; }
     .duo { display: grid; grid-template-columns: 1.45fr 1fr; gap: var(--s-5); align-items: start; margin: 0 0 var(--s-5); }
     .duo .shot { max-height: 520px; object-fit: cover; object-position: top; }
@@ -421,15 +422,22 @@
 </div>
 <div class="way">
 <h4>On the hosted site (experimental)</h4>
-<p>The <a href="https://suno-oauth-poc.pcarenza.workers.dev/" target="_blank" rel="noopener">hosted Spec to Suno</a> is a web page run by the owner. You press <b>Connect Suno</b> and sign in on Suno’s own page; the site never sees your password. No Claude needed.</p>
-<p>Switch the site bar to <b>Mozart</b> to send the same song spec to Mozart AI instead, signing in on Mozart’s own page. Both can stay connected at once, and a song that’s still being made keeps going if you switch.</p>
+<p>The <a href="https://suno-oauth-poc.pcarenza.workers.dev/" target="_blank" rel="noopener">hosted Spec to Suno</a> is a web page run by the owner, for Suno and Mozart AI. Pick one in the site bar and sign in on that service’s own page; the site never sees your password. Both can stay connected, and a song still being made keeps going if you switch. No Claude needed.</p>
+<p><b>With Suno</b></p>
 <ul>
-<li><b>Songs:</b> sends GP Blueprint’s <b>Mozart AI style</b> as the Hans&nbsp;2.0 prompt (or Style when there isn’t one), with your lyrics and title. One request makes 2 songs for 25 credits, shown before you send.</li>
-<li><b>Loops from stems:</b> tick Loop and pick stems from GP Blueprint’s stem prompts. Each becomes its own Mozart loop with your tempo, key and bar length.</li>
-<li><b>Listen and download:</b> Mozart songs play right on the page, with cover art, and download as MP3, WAV, FLAC or M4A.</li>
-<li><b>Edit before sending:</b> the prompt, lyrics and each stem prompt are editable in the review, with live character counts.</li>
+<li><b>Songs:</b> sends your Style, lyrics and title, with Suno’s settings (model, vocal gender, weirdness, style influence, variety, duration, Max mode) set from the song spec or adjusted on the page.</li>
+<li><b>Covers:</b> press <b>Make a cover</b> on any finished song for a new version, with its own style, lyrics and settings.</li>
+<li><b>Loops:</b> one loop from the Sound description, or one per instrument from GP Blueprint’s stem prompts, with your tempo and key.</li>
+<li><b>Results:</b> cover art, a link to the song on suno.com and <b>Show Suno player</b> to play it in Suno’s own player.</li>
 </ul>
-<p class="need"><b>You need:</b> a Suno or Mozart AI account (Mozart’s Creator plan or above to make songs), in your browser. It is a proof of concept: Suno sign-in and loops are confirmed, as are Mozart sign-in and sending a song; covers, stem loops and Mozart playback are not fully confirmed yet.</p>
+<p><b>With Mozart AI</b></p>
+<ul>
+<li><b>Songs:</b> sends GP Blueprint’s <b>Mozart AI style</b> as the Hans&nbsp;2.0 prompt (or Style when there isn’t one), with your lyrics and title. One request makes 2 songs for 25 credits.</li>
+<li><b>Loops:</b> one per stem from GP Blueprint’s stem prompts, with your tempo, key and bar length.</li>
+<li><b>Results:</b> songs play right on the page, with cover art, and download as MP3, WAV, FLAC or M4A.</li>
+</ul>
+<p>Either way you see the exact request and its cost, and can edit the prompt, lyrics and loop text in the review before sending.</p>
+<p class="need"><b>You need:</b> a Suno or Mozart AI account (Mozart’s Creator plan or above to make songs), in your browser. It is a proof of concept: Suno sign-in and loops are confirmed, as are Mozart sign-in and sending a song; Suno songs and covers, stem loops and Mozart playback are not fully confirmed yet.</p>
 </div>
 </div>
 <ol>
