@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penprint</title>
+  <meta name="description" content="A Claude skill that studies your own lyrics, interviews you and teaches the AI to write in your style.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖋️</text></svg>">
+  <link rel="stylesheet" href="../css/gp.css">
+  <style>
+    /* Reading page. Tokens and buttons come from css/gp.css (design-system/gp-song-tools/MASTER.md). */
+    body { font-size: 1.0625rem; line-height: 1.7; }
+    main { max-width: 780px; margin: 0 auto; padding: var(--s-5) var(--s-4) var(--s-8); }
+    h1 { font-size: var(--text-4xl); line-height: 1.04; font-weight: 700; letter-spacing: -.035em; margin: var(--s-5) 0 var(--s-3); }
+    h2 { font-size: var(--text-2xl); line-height: 1.2; font-weight: 700; letter-spacing: -.02em; margin: var(--s-8) 0 var(--s-3); padding-top: var(--s-5); border-top: 1px solid var(--border); }
+    h3 { font-size: var(--text-lg); font-weight: 700; margin: var(--s-6) 0 var(--s-2); }
+    p, li { margin: 0 0 var(--s-3); max-width: 58ch; text-wrap: pretty; }
+    ul, ol { padding-left: var(--s-5); margin: 0 0 var(--s-4); }
+    li::marker { color: var(--muted); }
+    .meta { color: var(--muted); margin: 0 0 var(--s-6); font-size: var(--text-lg); }
+    .safe { max-width: none; }
+    .toc, .choose, .download, .safe {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
+      padding: var(--s-4) var(--s-5); margin: var(--s-5) 0 var(--s-2);
+    }
+    .toc ul, .choose ul { margin: 0; }
+    .toc li { margin: 0 0 var(--s-1); }
+    .choose { border-color: var(--accent); }
+    .choose h2 { border: 0; margin: 0 0 var(--s-2); padding: 0; font-size: var(--text-xl); }
+    .download p { margin: var(--s-3) 0 0; color: var(--text); font-size: var(--text-md); } /* carries the key warning */
+    .safe > :last-child, .choose > :last-child, .toc > :last-child { margin-bottom: 0; }
+    .tpl { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-3) 0 var(--s-4); }
+    .ask {
+      background: var(--surface-2); border: 1px solid var(--border-strong);
+      border-radius: var(--r-md); padding: var(--s-3) var(--s-4); margin: var(--s-2) 0 0;
+    }
+    @media (max-width: 560px) {
+      body { font-size: var(--text-md); }
+      h2 { margin-top: var(--s-7); }
+      .toc, .choose, .download, .safe { padding: var(--s-4); }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← All tools</a>
+  <h1 translate="no">Penprint</h1>
+  <p class="meta">Teach the AI to write lyrics in your style</p>
+
+  <div class="download">
+    <a class="btn primary" href="penprint.zip" download="penprint.zip">Download penprint.zip</a>
+    <p>A skill you add to your own Claude account. Upload the ZIP as it is: don't unzip it.</p>
+  </div>
+
+  <h2 id="what">What it does</h2>
+  <p>Penprint reads songs you wrote, finds your habits, and asks how you think when you write. Then it makes two things:</p>
+  <ul>
+    <li><b>A writer file</b> for <a href="https://gp-songtools.github.io/lyricpad/">Lyricpad</a>, so <b>Suggest lines</b> and <b>Write lyrics</b> follow your style.</li>
+    <li><b>Your own songwriting skill</b> for Claude.</li>
+  </ul>
+
+  <h2 id="need">What you need</h2>
+  <ul>
+    <li>A Claude account that allows custom skills.</li>
+    <li>Five or more songs whose words you wrote yourself. Ten or more is better.</li>
+    <li>Time for an interview. You can stop and come back to it.</li>
+  </ul>
+
+  <h2 id="setup">Setup</h2>
+  <ol>
+    <li>Download <code>penprint.zip</code> from this page. Do not unzip it.</li>
+    <li>In Claude, open <b>Customize</b>, then <b>Skills</b>, and add or upload a skill. Choose the ZIP file.</li>
+    <li>Start a new chat, attach or paste your songs, and ask:
+      <p class="ask">“Use Penprint to build my songwriting skill and a writer file for Lyricpad.”</p>
+    </li>
+    <li>Answer its questions, then follow <a href="https://gp-songtools.github.io/lyricpad/help.html#writer">Lyricpad's guide</a> to open your writer file.</li>
+  </ol>
+
+  <h2 id="template">Without Claude</h2>
+  <p>Fill in this template yourself, or give it to another AI with your songs and ask it to fill it in. Lyricpad can open the result.</p>
+  <div class="tpl"><a class="btn ghost" href="template.writer.md" download="my-style.writer.md">Download the template</a></div>
+
+  <h2 id="limits">Limits</h2>
+  <ul>
+    <li>It won't sound exactly like you. One songwriter has tested it so far, and the results were mixed.</li>
+    <li>Leave out songs with lines written by AI, or it will learn to sound like AI.</li>
+    <li>Menu names change over time. If a step doesn't match your screen, check Claude's help page <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener">Use skills in Claude</a>.</li>
+  </ul>
+
+  <p class="safe">Your songs and answers go to Claude when you use the skill. This site never receives them. Your writer file contains your lyrics, so share it only with people you trust.</p>
+</main>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c5b0c69f74b496998f02d0e1f651bd5"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
