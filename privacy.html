@@ -192,6 +192,13 @@
     <li><b>Other requests:</b> Cloudflare keeps standard request logs. The page loads fonts from Google Fonts. It has no analytics.</li>
   </ul>
 
+  <h3>Penprint</h3>
+  <ul>
+    <li><b>Download only:</b> this site offers a Claude skill and a blank template. Nothing is sent from this site.</li>
+    <li><b>The skill:</b> runs in your own Claude account. Your songs and answers go to Anthropic when you use it, and Anthropic's privacy terms apply.</li>
+    <li><b>Your writer file:</b> contains your lyrics. Lyricpad keeps it in your browser and sends it to the AI provider you chose with each AI request.</li>
+  </ul>
+
   <h2 id="keys">Your API keys</h2>
   <p>The AI features use your own Gemini, Claude, Groq or OpenAI API key. Keys are sent only to the provider they belong to, straight from your browser. GP Mastering&rsquo;s separation server token is handled the same way and sent only to your own server. Apart from GP Producer, the tools keep a key in memory and forget it when you close the tab unless the tool’s “Remember” option is on, which saves the key in this browser’s storage on this device only. That option starts on in Lyricpad and off in the other tools, including Framecut. <b>GP Producer has no Remember option:</b> it saves your Anthropic and Gemini keys in this browser’s storage, in plain text, as soon as you enter them, until you press <b>Forget keys</b> in its Settings. It sends them only to Anthropic and Google. Because all the tools share the <code translate="no">gp-songtools.github.io</code> address, a remembered key can be read by any page on it, so turn Remember off on a shared computer.</p>
 
@@ -209,6 +216,11 @@
     <li>Word frequencies: <a href="https://github.com/hermitdave/FrequencyWords" target="_blank" rel="noopener">hermitdave/FrequencyWords</a> (CC BY-SA 4.0). Word list: <a href="http://wordlist.aspell.net/" target="_blank" rel="noopener">SCOWL</a> (permissive licence).</li>
     <li>Synonyms: <a href="https://wordnet.princeton.edu/" target="_blank" rel="noopener">WordNet 3.1</a> (Princeton WordNet licence) and Moby Thesaurus II (public domain).</li>
     <li><a href="https://github.com/anthropics/anthropic-sdk-typescript" target="_blank" rel="noopener">Anthropic TypeScript SDK</a> (MIT licence).</li>
+  </ul>
+
+  <h3>Penprint</h3>
+  <ul>
+    <li>Its dictionary and word list are Lyricpad's, with the same sources: CMU Pronouncing Dictionary, hermitdave/FrequencyWords (CC BY-SA 4.0) and SCOWL.</li>
   </ul>
 
   <h3>GP Blueprint</h3>
