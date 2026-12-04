@@ -142,6 +142,13 @@
     <li><b>In Claude:</b> you publish it as a page in your own Claude account, where it runs. It reads the song spec file you choose and, only after you confirm a request, sends that request to your own Suno account through the Suno connector you added in Claude. Anthropic's and Suno's privacy terms apply to that. The page contains no passwords or keys.</li>
   </ul>
 
+  <h3>Penprint</h3>
+  <ul>
+    <li><b>Download only:</b> this site offers a Claude skill and a blank template. Nothing is sent from this site.</li>
+    <li><b>The skill:</b> runs in your own Claude account. Your songs and answers go to Anthropic when you use it, and Anthropic's privacy terms apply.</li>
+    <li><b>Your writer file:</b> contains your lyrics. Lyricpad keeps it in your browser and sends it to the AI provider you chose with each AI request.</li>
+  </ul>
+
   <h2 id="keys">Your API keys</h2>
   <p>The AI features use your own Gemini, Claude, Groq or OpenAI API key. Keys are sent only to the provider they belong to, straight from your browser. GP Mastering&rsquo;s separation server token is handled the same way and sent only to your own server. They are kept in memory and forgotten when you close the tab unless the tool's "Remember" option is on, which saves the key in this browser's storage on this device only. That option starts on in Lyricpad and off in the other tools. Because all the tools share the <code>gp-songtools.github.io</code> address, a remembered key can be read by any page on it, so turn Remember off on a shared computer.</p>
 
@@ -159,6 +166,11 @@
     <li>Word frequencies: <a href="https://github.com/hermitdave/FrequencyWords">hermitdave/FrequencyWords</a> (CC BY-SA 4.0). Word list: <a href="http://wordlist.aspell.net/">SCOWL</a> (permissive licence).</li>
     <li>Synonyms: <a href="https://wordnet.princeton.edu/">WordNet 3.1</a> (Princeton WordNet licence) and Moby Thesaurus II (public domain).</li>
     <li><a href="https://github.com/anthropics/anthropic-sdk-typescript">Anthropic TypeScript SDK</a> (MIT licence).</li>
+  </ul>
+
+  <h3>Penprint</h3>
+  <ul>
+    <li>Its dictionary and word list are Lyricpad's, with the same sources: CMU Pronouncing Dictionary, hermitdave/FrequencyWords (CC BY-SA 4.0) and SCOWL.</li>
   </ul>
 
   <h3>GP Blueprint</h3>

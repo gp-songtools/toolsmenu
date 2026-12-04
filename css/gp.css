@@ -57,6 +57,7 @@
   --gm: #2dd4bf;   /* GP Mastering */
   --al: #e879f9;   /* AuraLyrics Studio */
   --ss: #22c55e;   /* Spec to Suno */
+  --pp: #f87171;   /* Penprint */
   --gen: #a3adc2;  /* your generator / neutral */
   --on-tool: #0f0f23; /* text on a filled tool colour */
 
@@ -115,6 +116,7 @@
     --gm: #0f766e;
     --al: #c026d3;
     --ss: #15803d;
+    --pp: #b91c1c;
     --gen: #4b5068;
     --on-tool: #ffffff;
   }

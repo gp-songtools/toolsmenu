@@ -16,6 +16,11 @@ Live site (once GitHub Pages is enabled): https://gp-songtools.github.io/toolsme
 | [GP Mastering](https://github.com/gp-songtools/gp-master) | Browser-based mastering | https://gp-songtools.github.io/gp-master/ | https://gp-songtools.github.io/gp-master/changelog.html |
 | [AuraLyrics Studio](https://github.com/gp-songtools/auralyrics-studio) | Music visualizer and lyric video maker | https://gp-songtools.github.io/auralyrics-studio/ | https://gp-songtools.github.io/auralyrics-studio/changelog.html |
 | [Spec to Suno](https://github.com/gp-songtools/toolsmenu/tree/main/songspec/spec-to-suno) | Send a song spec to Suno from Claude: a downloadable Claude skill or a page you publish in Claude | https://gp-songtools.github.io/toolsmenu/songspec/spec-to-suno/ | https://github.com/gp-songtools/toolsmenu/commits/main/songspec/spec-to-suno |
+| [Penprint](https://github.com/gp-songtools/toolsmenu/tree/main/penprint) | A Claude skill that learns your lyric writing and makes a writer file for Lyricpad | https://gp-songtools.github.io/toolsmenu/penprint/ | https://github.com/gp-songtools/toolsmenu/commits/main/penprint |
+
+## Penprint
+
+`penprint/` holds **Penprint**: `index.html` (download and setup), `penprint.zip` (the Claude skill, one folder `penprint/`; sha256 `47efa45f4bfc431ebacb55788b048622a6a0b1ae92ba22bf2b938c39c08e6a89`; download only, never unzip it here) and `template.writer.md`, a writer file to fill in by hand. The full guide is on [Lyricpad's help page](https://gp-songtools.github.io/lyricpad/help.html#writer).
 
 ## About page
 

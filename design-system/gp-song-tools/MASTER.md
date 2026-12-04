@@ -61,6 +61,7 @@ The tool colours are the categorical palette for anything chart-like: the hero s
 | GP Mastering | `--gm` | `#2DD4BF` | `#0F766E` | 9.1 / 5.5 |
 | AuraLyrics Studio | `--al` | `#E879F9` | `#C026D3` | 6.9 / 4.7 |
 | Spec to Suno | `--ss` | `#22C55E` | `#15803D` | 7.4 / 5.0 |
+| Penprint | `--pp` | `#F87171` | `#B91C1C` | 6.1 / 6.5 |
 | Neutral / other | `--gen` | `#A3ADC2` | `#4B5068` | 7.5 / 7.9 |
 
 Rules (from the skill's chart guidance):

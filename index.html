@@ -57,6 +57,7 @@
     .card[data-repo="gp-master"] { --c: var(--gm); }
     .card[data-repo="auralyrics-studio"] { --c: var(--al); }
     .card[data-repo="toolsmenu"] { --c: var(--ss); }
+    .card[data-repo="penprint"] { --c: var(--pp); }
     .icon {
       display: grid; place-items: center; width: 56px; height: 56px;
       border-radius: var(--r-md); font-size: 1.625rem; line-height: 1;
@@ -112,7 +113,7 @@
 
   <script>
     // To add a tool, add an entry here. `url` is the live app, `repo` the GitHub repo name,
-    // `changelog` the tool's changelog.
+    // `changelog` the tool's changelog. `color` picks the card colour when tools share a repo.
     const ORG = "gp-songtools";
     const TOOLS = [
       {
@@ -178,6 +179,15 @@
         description: "Send a song spec to your Suno account from Claude: download a Claude skill (one upload, then ask in any chat) or a page with sliders and a request preview.",
         url: "https://gp-songtools.github.io/toolsmenu/songspec/spec-to-suno/",
         changelog: "https://github.com/gp-songtools/toolsmenu/commits/main/songspec/spec-to-suno"
+      },
+      {
+        name: "Penprint",
+        repo: "toolsmenu",
+        color: "penprint",
+        icon: "🖋️",
+        description: "Teach the AI your writing style: a Claude skill that studies your own lyrics, interviews you and makes a writer file for Lyricpad.",
+        url: "https://gp-songtools.github.io/toolsmenu/penprint/",
+        changelog: "https://github.com/gp-songtools/toolsmenu/commits/main/penprint"
       }
     ];
 
@@ -192,7 +202,7 @@
       for (const t of shown) {
         const li = document.createElement("li");
         li.className = "card";
-        li.dataset.repo = t.repo;
+        li.dataset.repo = t.color || t.repo;
         li.innerHTML = `
           <div class="icon" aria-hidden="true"></div>
           <h2></h2>
@@ -220,13 +230,13 @@
     // Decorative spectrum in the tool colours (one band per tool, fixed shape, drawn once).
     (function spectrum() {
       const el = document.getElementById("spectrum");
-      const vars = { lyricpad: "lp", "gp-blueprint": "bp", ideawizard: "iw", "gp-randomash": "rm", earprint: "ep", "gp-master": "gm", "auralyrics-studio": "al", toolsmenu: "ss" };
+      const vars = { lyricpad: "lp", "gp-blueprint": "bp", ideawizard: "iw", "gp-randomash": "rm", earprint: "ep", "gp-master": "gm", "auralyrics-studio": "al", toolsmenu: "ss", penprint: "pp" };
       const per = 7, n = TOOLS.length * per;
       for (let i = 0; i < n; i++) {
         const x = i / n;
         const h = 18 + 70 * Math.abs(Math.sin(x * 9.2) * 0.6 + Math.sin(x * 23.7 + 1.3) * 0.4) * (1 - 0.45 * x);
         const bar = document.createElement("i");
-        bar.style.setProperty("--c", `var(--${vars[TOOLS[Math.floor(i / per)].repo] || "gen"})`);
+        bar.style.setProperty("--c", `var(--${vars[TOOLS[Math.floor(i / per)].color || TOOLS[Math.floor(i / per)].repo] || "gen"})`);
         bar.style.setProperty("--h", Math.min(100, h).toFixed(1) + "%");
         bar.style.setProperty("--d", (i * 9) + "ms");
         el.appendChild(bar);
