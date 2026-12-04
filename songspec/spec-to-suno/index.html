@@ -4,8 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Spec to Suno</title>
-  <meta name="description" content="Send a song spec to your Suno account from Claude, with a Claude skill or a page you publish in Claude.">
+  <meta name="description" content="Send a song spec to Suno: in your own Claude with a skill or a published page, or on the hosted site (experimental) where you sign in with Suno.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+  <meta name="theme-color" content="#0f0f23" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f5fb" media="(prefers-color-scheme: light)">
+  <link rel="preload" href="../../fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://static.cloudflareinsights.com">
   <link rel="stylesheet" href="../../css/gp.css">
   <style>
     /* Reading page. Tokens and buttons come from css/gp.css (design-system/gp-song-tools/MASTER.md). */
@@ -14,24 +19,25 @@
     h1 { font-size: var(--text-4xl); line-height: 1.04; font-weight: 700; letter-spacing: -.035em; margin: var(--s-5) 0 var(--s-3); }
     h2 { font-size: var(--text-2xl); line-height: 1.2; font-weight: 700; letter-spacing: -.02em; margin: var(--s-8) 0 var(--s-3); padding-top: var(--s-5); border-top: 1px solid var(--border); }
     h3 { font-size: var(--text-lg); font-weight: 700; margin: var(--s-6) 0 var(--s-2); }
-    p, li { margin: 0 0 var(--s-3); max-width: 70ch; }
+    p, li { margin: 0 0 var(--s-3); max-width: 58ch; text-wrap: pretty; }
     ul, ol { padding-left: var(--s-5); margin: 0 0 var(--s-4); }
     li::marker { color: var(--muted); }
     .meta { color: var(--muted); margin: 0 0 var(--s-6); font-size: var(--text-lg); }
+    .safe { max-width: none; }
     .toc, .choose, .download, .safe {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg);
       padding: var(--s-4) var(--s-5); margin: var(--s-5) 0 var(--s-2);
     }
     .toc ul, .choose ul { margin: 0; }
     .toc li { margin: 0 0 var(--s-1); }
-    .choose { border-left: 4px solid var(--accent); }
+    .choose { border-color: var(--accent); }
     .choose h2 { border: 0; margin: 0 0 var(--s-2); padding: 0; font-size: var(--text-xl); }
-    .download p { margin: var(--s-3) 0 0; color: var(--muted); font-size: var(--text-sm); }
+    .download p { margin: var(--s-3) 0 0; color: var(--text); font-size: var(--text-md); } /* carries the key warning */
     .safe > :last-child, .choose > :last-child, .toc > :last-child { margin-bottom: 0; }
     .tpl { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: var(--s-3) 0 var(--s-4); }
     .ask {
-      background: var(--surface-2); border-left: 4px solid var(--primary);
-      border-radius: 0 var(--r-md) var(--r-md) 0; padding: var(--s-3) var(--s-4); margin: var(--s-2) 0 0;
+      background: var(--surface-2); border: 1px solid var(--border-strong);
+      border-radius: var(--r-md); padding: var(--s-3) var(--s-4); margin: var(--s-2) 0 0;
     }
     @media (max-width: 560px) {
       body { font-size: var(--text-md); }
@@ -41,32 +47,35 @@
   </style>
 </head>
 <body>
-<main>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
   <a class="back" href="../../">← All tools</a>
   <h1>Spec to Suno</h1>
-  <p class="meta">Send a song spec to Suno from Claude</p>
+  <p class="meta">Send a song spec to Suno: in your own Claude, or on the hosted site</p>
 
   <div class="choose">
     <h2 id="which">Which should I use?</h2>
+    <p>Two ways run <b>in your own Claude</b>. They are not a service: nothing runs on a GP Song Tools server, and you pay for your own Claude and Suno use. A third way is a <a href="#hosted">hosted site</a> that needs no Claude.</p>
     <ul>
       <li><a href="#skill">The Claude skill</a> is simpler for casual use: one upload, then ask for a song in any chat.</li>
       <li><a href="#page">The page</a> is a form with sliders and a request preview. It needs to be published as a page in your own Claude.</li>
+      <li><a href="#hosted">Prefer not to use Claude?</a> Use hosted Spec to Suno (experimental): sign in with Suno in your browser.</li>
     </ul>
   </div>
 
-  <h2 id="page">Option 1: the page (spec-to-suno.html)</h2>
+  <h2 id="page">Option 1: the page (spec-to-suno.html), in your own Claude</h2>
   <div class="download">
     <a class="btn primary" href="spec-to-suno.html.download" download="spec-to-suno.html">Download spec-to-suno.html</a>
     <p>A single page you publish in your own Claude account. It only works there: opened straight from your computer or another website, it just tells you to open it in claude.ai.</p>
   </div>
 
   <h3 id="what">What it does</h3>
-  <p>It loads a song spec file, lets you adjust Suno settings (tempo, key, title, excluded styles, vocal gender, duration, Max mode, weirdness, style influence, variety), shows you the exact request, and sends it to your Suno account. It can also request loops. Suno's results include clip IDs and links to the songs and cover art.</p>
+  <p>It loads a song spec file, lets you adjust Suno settings (tempo, key, title, excluded styles, vocal gender, duration, Max mode, weirdness, style influence, variety), shows you the exact request, and sends it to your Suno account. It can also request loops. Suno’s results include clip IDs and links to the songs and cover art.</p>
 
   <h3 id="need">What you need</h3>
   <ul>
     <li>A Claude account that can publish pages.</li>
-    <li>A sign-up for the Suno MCP, Suno's connector for Claude. Without it, the page can't connect to Suno.</li>
+    <li>A sign-up for the Suno MCP, Suno’s connector for Claude. Without it, the page can’t connect to Suno.</li>
     <li>The Suno connector added in Claude (Settings, then Connectors).</li>
     <li>A Suno plan for what you want to make. Loops need a Pro plan or higher.</li>
   </ul>
@@ -74,7 +83,7 @@
 
   <h3 id="setup">Setup</h3>
   <ol>
-    <li>Download <code>spec-to-suno.html</code> from this page.</li>
+    <li>Download <code translate="no">spec-to-suno.html</code> from this page.</li>
     <li>Open a Claude chat and attach the file.</li>
     <li>Ask Claude:
       <p class="ask">“Publish this attached HTML file as a page, and let it use my Suno connector. It needs these Suno tools: audio-create, audio-covers-create, sounds-create, audio-retrieve and account-usage. It also needs the ability to ask Claude for suggestions, and to offer file downloads.”</p>
@@ -85,28 +94,28 @@
 
   <h3 id="limits">Limits</h3>
   <ul>
-    <li>Cover art appears as links, not images, because published pages can't load images from other sites.</li>
+    <li>Cover art appears as links, not images, because published pages can’t load images from other sites.</li>
     <li>It does not play audio. Open the song link on suno.com to listen.</li>
-    <li>It must be published from your own Claude account. If you share someone else's published copy, it may not be able to reach your Suno connector.</li>
-    <li>It has only been tested with its author's Claude setup. If publishing doesn't work for you, this page can't say why.</li>
+    <li>It must be published from your own Claude account. If you share someone else’s published copy, it may not be able to reach your Suno connector.</li>
+    <li>It has only been tested with its author’s Claude setup. If publishing doesn’t work for you, this page can’t say why.</li>
   </ul>
 
   <p class="safe">The page contains no passwords or keys, and it only sends requests you confirm.</p>
 
-  <h2 id="skill">Option 2: the Claude skill (suno-from-spec.zip)</h2>
+  <h2 id="skill">Option 2: the Claude skill (suno-from-spec.zip), in your own Claude</h2>
   <p class="meta">Suno from a song spec: a Claude skill</p>
   <div class="download">
     <a class="btn primary" href="suno-from-spec.zip" download="suno-from-spec.zip">Download suno-from-spec.zip</a>
-    <p>A skill you add to your own Claude account. Upload the ZIP as it is: don't unzip it.</p>
+    <p>A skill you add to your own Claude account. Upload the ZIP as it is: don’t unzip it.</p>
   </div>
 
   <h3 id="skill-what">What it does</h3>
-  <p>After you add it to Claude, attach a song spec file in a chat and ask for a song, cover or loop. Claude asks about each Suno setting (or uses the spec's values, or suggests settings), shows you the exact request, waits for your OK, then sends it to your Suno account and plays both results in the chat. Suno's results include clip IDs and links to the songs and cover art.</p>
+  <p>After you add it to Claude, attach a song spec file in a chat and ask for a song, cover or loop. Claude asks about each Suno setting (or uses the spec’s values, or suggests settings), shows you the exact request, waits for your OK, then sends it to your Suno account and plays both results in the chat. Suno’s results include clip IDs and links to the songs and cover art.</p>
 
   <h3 id="skill-need">What you need</h3>
   <ul>
     <li>A Claude account that allows custom skills.</li>
-    <li>A sign-up for the Suno MCP, Suno's connector for Claude. Without it, the skill can't connect to Suno.</li>
+    <li>A sign-up for the Suno MCP, Suno’s connector for Claude. Without it, the skill can’t connect to Suno.</li>
     <li>The Suno connector added in Claude (Settings, then Connectors).</li>
     <li>A Suno plan for what you want to make. Loops need a Pro plan or higher.</li>
   </ul>
@@ -114,35 +123,66 @@
 
   <h3 id="skill-setup">Setup</h3>
   <ol>
-    <li>Download <code>suno-from-spec.zip</code> from this page. Do not unzip it.</li>
+    <li>Download <code translate="no">suno-from-spec.zip</code> from this page. Do not unzip it.</li>
     <li>In Claude, open <b>Customize</b>, then <b>Skills</b>, and add or upload a skill. Choose the ZIP file.</li>
     <li>Make sure the skill is switched on in the skills list.</li>
-    <li>Turn on the Suno connector in Claude's connector settings.</li>
+    <li>Turn on the Suno connector in Claude’s connector settings.</li>
     <li>Start a new chat, attach a song spec file, and ask:
       <p class="ask">“Make a song from this spec.”</p>
     </li>
-    <li>Answer Claude's questions about the settings, check the request it shows, and say yes to send it.</li>
+    <li>Answer Claude’s questions about the settings, check the request it shows, and say yes to send it.</li>
   </ol>
 
   <h3 id="skill-limits">Limits</h3>
   <ul>
-    <li>Cover art comes as links. Claude gives you the link; it doesn't show the picture in chat.</li>
+    <li>Cover art comes as links. Claude gives you the link; it doesn’t show the picture in chat.</li>
     <li>The song player appears in the chat when your Claude app supports it. It may not appear everywhere.</li>
     <li>Custom skills belong to one person. If you want a friend to use it, send them this page, and they upload their own copy.</li>
-    <li>Menu names change over time. If a step doesn't match your screen, check Claude's help page <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener">Use skills in Claude</a>.</li>
-    <li>It has only been tested by its author. If something doesn't work for you, this page can't say why.</li>
+    <li>Menu names change over time. If a step doesn’t match your screen, check Claude’s help page <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude" target="_blank" rel="noopener">Use skills in Claude</a>.</li>
+    <li>It has only been tested by its author. If something doesn’t work for you, this page can’t say why.</li>
   </ul>
 
   <p class="safe">The skill contains no passwords or keys, and it only sends requests you confirm.</p>
 
+  <h2 id="hosted">Option 3: hosted Spec to Suno (experimental)</h2>
+  <div class="download">
+    <a class="btn primary" href="https://suno-oauth-poc.pcarenza.workers.dev/" target="_blank" rel="noopener">Open hosted Spec to Suno</a>
+    <p>A web page on a Cloudflare Worker run by the owner. Unlike options 1 and 2, this one is a service. No Claude needed.</p>
+  </div>
+
+  <h3 id="hosted-what">What it does</h3>
+  <p>Press <b>Connect Suno</b> and sign in on Suno’s own page (OAuth with PKCE); the site never sees your password. Then open a <code translate="no">.songspec.md</code> with the file picker or by dragging it in (it does not read the shared copy in your browser), adjust the Suno settings, check the exact request, and press <b>Send to Suno</b>. It checks for the results and shows them on the page. The top bar shows your plan and credits, and a <b>Disconnect</b> button.</p>
+
+  <h3 id="hosted-need">What you need</h3>
+  <ul>
+    <li>A Suno account. Everything uses your own Suno credits, and loops need a Pro plan or higher.</li>
+    <li>No Claude account and no connector.</li>
+  </ul>
+
+  <h3 id="hosted-data">What it keeps</h3>
+  <ul>
+    <li>Your Suno tokens, encrypted (AES-GCM) in Cloudflare KV, tied to a random session id in an HttpOnly cookie. A session lasts up to 7 days after sign-in or the last token refresh.</li>
+    <li>Your spec text, lyrics and prompts pass through the Worker to Suno for each request and are not stored.</li>
+    <li>It can call only five Suno functions (create a song, create a cover, create a sound or loop, retrieve a clip, read your plan and credits) and does not read your library. Limits: 6 creation requests a minute and 60 a day per session.</li>
+    <li><b>Disconnect</b> deletes the session and asks Suno to revoke the token when Suno supports it. Otherwise remove the app in your Suno account settings.</li>
+    <li>Cloudflare keeps standard request logs. It loads Google Fonts and has no analytics.</li>
+  </ul>
+  <p>Read its own <a href="https://suno-oauth-poc.pcarenza.workers.dev/privacy" target="_blank" rel="noopener">privacy page</a> for the details.</p>
+
+  <h3 id="hosted-limits">Limits</h3>
+  <ul>
+    <li>It is experimental, a proof of concept. Sign-in and loop creation are confirmed on real Suno. Songs, covers and in-page playback are only partly confirmed, so use the link to the song on suno.com if the player stays silent.</li>
+    <li>It has no “Suggest options” helper, because that relied on Claude.</li>
+  </ul>
+
   <h2 id="blank">Blank spec files</h2>
-  <p>Both options read the same song spec files. Start from a blank template, or follow the format in <a href="https://github.com/gp-songtools/toolsmenu/blob/main/songspec/SPEC.md" target="_blank" rel="noopener">songspec/SPEC.md</a>.</p>
+  <p>All options read the same song spec files. Start from a blank template, or follow the format in <a href="https://github.com/gp-songtools/toolsmenu/blob/main/songspec/SPEC.md" target="_blank" rel="noopener">songspec/SPEC.md</a>.</p>
   <div class="tpl">
     <a class="btn ghost" href="../templates/blank-song.songspec.md" download="blank-song.songspec.md">Blank song</a>
     <a class="btn ghost" href="../templates/blank-cover.songspec.md" download="blank-cover.songspec.md">Blank cover</a>
     <a class="btn ghost" href="../templates/blank-sound.songspec.md" download="blank-sound.songspec.md">Blank loop (sound)</a>
   </div>
-  <p>A cover needs the Suno clip ID in <code>cover_source</code>, and a loop needs a description in its Sound section. The page offers the same templates inside it. The GP Song Tools can also fill a spec in for you: each has a Song spec panel with a Download button.</p>
+  <p>A cover needs the Suno clip ID in <code translate="no">cover_source</code>, and a loop needs a description in its Sound section. The page offers the same templates inside it. The GP Song Tools can also fill a spec in for you: each has a Song spec panel with a Download button.</p>
 </main>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c5b0c69f74b496998f02d0e1f651bd5"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

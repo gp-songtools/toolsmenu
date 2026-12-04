@@ -398,5 +398,149 @@ for (const [name, text] of [
   });
 }
 
+// ---------- timed lyrics and video sequence (library 1.1.0) ----------
+const FC = { by: 'framecut' }, PR = { by: 'gp-producer' };
+const TL = '[00:12.40] Your name still glows\n[00:16.85] A message never sent';
+const VS = '[00:00.00] 01_Intro_0-12.mp4\n[00:12.00] 02_Verse1_12-26.mp4\n[00:26.00] 03_Verse1A_26-39.mp4';
+test('new sections sit after lyrics and before sound, in order', () => {
+  const ids = S.summary(S.parse(EXAMPLE)).map((r) => r.id);
+  assert.deepStrictEqual(ids.slice(ids.indexOf('lyrics'), ids.indexOf('sound') + 1), ['lyrics', 'timed-lyrics', 'video-sequence', 'sound']);
+  assert.strictEqual(S.SECTIONS.find((s) => s.id === 'timed-lyrics').owner, 'framecut');
+  assert.strictEqual(S.SECTIONS.find((s) => s.id === 'video-sequence').owner, 'gp-producer');
+});
+test('example has both new sections parsed', () => {
+  const rows = S.summary(S.parse(EXAMPLE));
+  for (const id of ['timed-lyrics', 'video-sequence']) assert.ok(rows.find((r) => r.id === id).present, id);
+  assert.strictEqual(rows.find((r) => r.id === 'timed-lyrics').by, 'framecut');
+  assert.strictEqual(rows.find((r) => r.id === 'video-sequence').by, 'gp-producer');
+});
+test('timed-lyrics: framecut writes, lyricpad throws', () => {
+  const d = S.parse(mk());
+  S.setSection(d, 'timed-lyrics', TL, FC);
+  assert.strictEqual(S.section(d, 'timed-lyrics').body, TL);
+  assert.strictEqual(S.section(d, 'timed-lyrics').by, 'framecut');
+  assert.throws(() => S.setSection(d, 'timed-lyrics', TL, LP));
+});
+test('video-sequence: gp-producer writes, lyricpad throws', () => {
+  const d = S.parse(mk());
+  S.setSection(d, 'video-sequence', VS, PR);
+  assert.strictEqual(S.section(d, 'video-sequence').body, VS);
+  assert.throws(() => S.setSection(d, 'video-sequence', VS, LP));
+  assert.throws(() => S.setSection(d, 'video-sequence', VS, FC));
+});
+test('round trip with the new sections, and marker not in body', () => {
+  const d = S.parse(EXAMPLE);
+  S.setSection(d, 'timed-lyrics', TL, { ...FC, from: ['lyrics'] });
+  S.setSection(d, 'video-sequence', VS, PR);
+  const t = S.serialize(d);
+  rt(t);
+  rt(t.replace(/\n/g, '\r\n'));
+  assert.ok(!S.section(S.parse(t), 'timed-lyrics').body.includes('song-spec'));
+});
+test('validate: good timed lyrics and video sequence give no warnings', () => {
+  const t = mk('', sec('Timed lyrics', TL) + sec('Video sequence', VS));
+  assert.deepStrictEqual(warns(t), []);
+  good(t);
+});
+test('validate: timed lyrics warnings', () => {
+  const w = warns(mk('', sec('Timed lyrics', '[00:01.00] a\nplain line\nanother plain')));
+  assert.deepStrictEqual(w.map((x) => x.message), ['Timed lyrics line 2 has no [mm:ss.xx] timestamp.']);
+  const o = warns(mk('', sec('Timed lyrics', '[00:10.00] a\n[00:05.00] b')));
+  assert.deepStrictEqual(o.map((x) => x.message), ['Timed lyrics timestamps are not in order.']);
+  assert.strictEqual(errs(mk('', sec('Timed lyrics', 'x'))).length, 0);
+});
+test('validate: video sequence warnings', () => {
+  const w = warns(mk('', sec('Video sequence', '[00:00.00] a.mp4\n[00:05.00]\nfoo')));
+  assert.deepStrictEqual(w.map((x) => x.message), ['Video sequence line 2 should be "[mm:ss.xx] clip-name".']);
+  const o = warns(mk('', sec('Video sequence', '[00:20.00] a.mp4\n[00:05.00] b.mp4')));
+  assert.deepStrictEqual(o.map((x) => x.message), ['Video sequence clips are not in time order.']);
+});
+test('toolName: framecut and gp-producer', () => {
+  assert.strictEqual(S.toolName('framecut'), 'Framecut');
+  assert.strictEqual(S.toolName('gp-producer'), 'GP Producer');
+});
+
+// ---------- drive_folder (library 1.2.0) ----------
+test('drive_folder: round trip and unchanged neighbours', () => {
+  const t = mk('title: T\ndrive_folder: 1AbC_dEf-9\nbpm: 90', sec('Notes', 'n'));
+  rt(t);
+  const d = S.parse(t);
+  assert.strictEqual(S.setting(d, 'drive_folder'), '1AbC_dEf-9');
+  const out = S.serialize(S.setSetting(S.parse(mk('title: T\nbpm: 90')), 'drive_folder', 'abc', { by: 'framecut' }));
+  assert.ok(out.includes('title: T\ndrive_folder: abc\nbpm: 90\n'), out);
+});
+test('drive_folder: validate charset and length', () => {
+  good(mk('drive_folder: 1AbC_dEf-9'));
+  bad(mk('drive_folder: has space'), 'drive_folder');
+  bad(mk('drive_folder: a/b'), 'drive_folder');
+  bad(mk('drive_folder: ' + rep('a', 201)), 'drive_folder');
+  good(mk('drive_folder: ' + rep('a', 200)));
+});
+test('drive_folder: any tool fills it while empty, then only the person changes it', () => {
+  for (const by of ['framecut', 'gp-producer', 'lyricpad', 'earprint']) {
+    const d = S.parse(mk());
+    S.setSetting(d, 'drive_folder', 'id1', { by });
+    assert.strictEqual(S.setting(d, 'drive_folder'), 'id1');
+  }
+  const d = S.parse(mk('drive_folder: id1'));
+  S.setSetting(d, 'drive_folder', 'id1', { by: 'framecut' }); // same value: no-op
+  assert.strictEqual(S.serialize(d), mk('drive_folder: id1'));
+  assert.throws(() => S.setSetting(d, 'drive_folder', 'id2', { by: 'framecut' }));
+  assert.throws(() => S.setSetting(d, 'drive_folder', '', { by: 'framecut' }));
+  S.setSetting(d, 'drive_folder', 'id2', { by: 'person' });
+  assert.strictEqual(S.setting(d, 'drive_folder'), 'id2');
+  S.setSetting(d, 'drive_folder', '', { by: 'person' });
+  assert.strictEqual(S.setting(d, 'drive_folder'), '');
+  assert.throws(() => S.setSetting(S.parse(mk()), 'drive_folder', 'bad id', { by: 'person' }));
+});
+test('drive_folder: newSong drops it', () => {
+  const d = S.parse(mk('title: T\ndrive_folder: id1\nmodel: v6'));
+  S.newSong(d);
+  assert.strictEqual(S.setting(d, 'drive_folder'), '');
+  assert.strictEqual(S.setting(d, 'model'), 'v6');
+});
+test('title: the person may set it too', () => {
+  const d = S.parse(mk());
+  S.setSetting(d, 'title', 'Mine', { by: 'person' });
+  assert.strictEqual(S.setting(d, 'title'), 'Mine');
+  assert.throws(() => S.setSetting(d, 'title', 'x', { by: 'earprint' }));
+});
+
+// ---------- sound shared by Blueprint and the person (library 1.4.0) ----------
+test('sound: GP Blueprint and the person may write it, other tools may not', () => {
+  assert.strictEqual(S.VERSION, '1.4.0');
+  const d = S.parse(mk('', sec('Style', 'x')));
+  S.setSection(d, 'sound', 'dusty boom-bap loop, 90 BPM', { by: 'gp-blueprint' });
+  assert.strictEqual(S.section(S.parse(S.serialize(d)), 'sound').body.trim(), 'dusty boom-bap loop, 90 BPM');
+  assert.strictEqual(S.section(S.parse(S.serialize(d)), 'sound').by, 'gp-blueprint');
+  S.setSection(d, 'sound', 'my own loop', { by: 'person' });
+  assert.strictEqual(S.section(S.parse(S.serialize(d)), 'sound').body.trim(), 'my own loop');
+  assert.throws(() => S.setSection(d, 'sound', 'x', { by: 'lyricpad' }));
+});
+
+// ---------- mozart-style (library 1.3.0) ----------
+test('mozart-style: Blueprint owns it, it sits right after Style', () => {
+  const ids = S.SECTIONS.map((x) => x.id);
+  assert.strictEqual(ids.indexOf('mozart-style'), ids.indexOf('style') + 1);
+  assert.strictEqual(ids.indexOf('negative-style'), ids.indexOf('mozart-style') + 1);
+  const d = S.parse(mk('', sec('Style', 'x') + sec('Structure', 'y')));
+  S.setSection(d, 'mozart-style', 'hans prompt', { by: 'gp-blueprint' });
+  const t = S.serialize(d);
+  assert.ok(t.indexOf('## Style') < t.indexOf('## Mozart AI style') && t.indexOf('## Mozart AI style') < t.indexOf('## Structure'));
+  assert.strictEqual(S.section(S.parse(t), 'mozart-style').body.trim(), 'hans prompt');
+  assert.strictEqual(S.section(S.parse(t), 'style').body.trim(), 'x');
+  assert.throws(() => S.setSection(d, 'mozart-style', 'x', { by: 'lyricpad' }));
+});
+test('mozart-style: 1000-character limit names Mozart AI', () => {
+  good(mk('', sec('Mozart AI style', rep('a', 1000))));
+  const o = S.validate(S.parse(mk('', sec('Mozart AI style', rep('a', 1001))))).filter((x) => x.level === 'error');
+  assert.deepStrictEqual(o.map((x) => x.field), ['mozart-style']);
+  assert.match(o[0].message, /Mozart AI allows 1000/);
+});
+test('mozart-style: no Suno-only rules (no Style needed, negative-style still needs Style)', () => {
+  good(mk('', sec('Mozart AI style', 'warm synth pop')));
+  bad(mk('', sec('Mozart AI style', 'x') + sec('Negative style', 'no drums')), 'negative-style');
+});
+
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed) process.exit(1);
