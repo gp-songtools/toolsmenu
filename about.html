@@ -333,19 +333,21 @@
         <h3 translate="no"><a href="https://gp-songtools.github.io/framecut/" target="_blank" rel="noopener">Framecut</a></h3>
         <p class="pitch">Cut the final video on a multitrack timeline, with your lyrics timed and on screen.</p>
         <ul>
-          <li><b>Multitrack timeline</b> for video, image, audio, text, overlay and effects, with snapping, a main-track magnet, split, ripple delete, transitions between clips and undo.</li>
-          <li><b>Import Lyrics</b> from timed LRC or <b>Transcribe</b> them with in-browser Whisper, Groq or OpenAI on your own key, or Chrome’s Live Browser Listener. <b>Align my lyrics to the editor</b> keeps your exact wording and line breaks, and every line becomes an editable text clip.</li>
+          <li><b>Multitrack timeline</b> for video, image, audio, text, overlay and effects. Clips never overlap: drop one on a seam and it slots in, and a clip that needs the same time goes onto a new video track above, played full frame on top or shrunk to picture-in-picture.</li>
+          <li><b>Editing like a desktop editor</b>: a main-track magnet, snapping, split, ripple delete, <b>Close gaps</b>, Delete left and right of the playhead (Q, W), a rolling edit on the join between two clips, multi-select, copy, paste and duplicate, and undo. <b>Keyboard shortcuts</b> lists them all.</li>
+          <li><b>Smooth cuts and transitions</b>: the next clip is ready before each cut, and transitions are centred on the cut with both clips playing through.</li>
+          <li><b>Import lyrics</b> from timed LRC or <b>Transcribe</b> them with in-browser Whisper, Groq or OpenAI on your own key, or Chrome’s Live Browser Listener. <b>Align my lyrics to the editor</b> keeps your exact wording and line breaks, and every line becomes an editable text clip.</li>
           <li><b>Text animations</b> (In, Out and Loop) and a library of <b>Video Effects</b> and <b>Body Effects</b>, plus background removal and replacement that run on your device.</li>
           <li><b>Audio visualizers</b>: the 13 presets from AuraLyrics Studio, on any audio clip.</li>
-          <li><b>Export ↗</b> to MP4 or WebM, or a transparent WebM, as your browser supports. <b>Save Project</b> keeps your media and edits in one <code translate="no">.framecut</code> file that <b>Open Project</b> reads.</li>
-          <li><b>From the song spec</b>: <b>Use Song Spec Lyrics</b> or <b>Use Song Spec Timed Lyrics</b>, and <b>Save Timed Lyrics to Song Spec</b> for GP Producer. It also shows GP Producer’s Video sequence.</li>
-          <li><b>Place clips…</b> or <b>Place clips from Drive…</b> puts GP Producer’s clips on the timeline in order, at song time, muted by default.</li>
+          <li><b>Export</b> to MP4 or WebM, or a transparent WebM, as your browser supports. Your work is saved in this browser as you edit and offered back if the tab closes, and <b>Save project</b> keeps your media and edits in one <code translate="no">.framecut</code> file that <b>Open project</b> reads.</li>
+          <li><b>From the song spec</b>: <b>Use song spec lyrics</b> or <b>Use song spec timed lyrics</b>, and <b>Save timed lyrics to song spec</b> for GP Producer. It also shows GP Producer’s Video sequence.</li>
+          <li><b>Place clips…</b> or <b>Place clips from Drive…</b> puts GP Producer’s clips on the timeline back to back, at full length and in scene order from the start of the song, muted by default. <b>Remove placed clips</b> takes them off again.</li>
           <li><b>Save to Google Drive too</b> in the export dialog and the header <b>Drive</b> menu keep exports and project files in the song’s Google Drive folder.</li>
         </ul>
         <a class="open" href="https://gp-songtools.github.io/framecut/" target="_blank" rel="noopener">Open Framecut →</a>
       </div>
       <figure>
-        <img class="shot" src="img/framecut.webp" width="1600" height="1000" loading="lazy" alt="Framecut editing the demo song Paper Lanterns: a gradient video preview with the lyric 'A message never sent', the From the song spec box listing timed lyrics and a video sequence, and a timeline with lyric text clips above four video clips and an audio waveform">
+        <img class="shot" src="img/framecut.webp" width="1600" height="1000" loading="lazy" alt="Framecut editing the demo project Above the Clouds: a mountain sunrise in the dark preview with an audio visualizer along the bottom, the Media panel with Place clips…, the Inspector, and a timeline with lyric text clips, an overlay and an effect clip, an extra Video 2 track above the main video track with its cross-dissolve transitions, and the song’s waveform">
       </figure>
     </article>
   </section>
@@ -363,7 +365,7 @@
 <li><b>Idea Wizard</b> › <b>Save to song spec</b>: the idea and, once expanded, its song structure.</li>
 <li><b>Earprint</b> › <b>Save to song spec</b>: the analysis, and the BPM and key only if you tick <b>Also set the song’s BPM and key</b>.</li>
 <li><b>Lyricpad</b> › <b>Copy ▾ › Add to song spec</b>: the lyrics with their section tags, and the title.</li>
-<li><b>Framecut</b> › <b>Save Timed Lyrics to Song Spec</b>: the sung lines with their times.</li>
+<li><b>Framecut</b> › <b>Save timed lyrics to song spec</b>: the sung lines with their times.</li>
 <li><b>GP Producer</b> › <b>Save video sequence to song spec</b>: which clip plays when.</li>
 </ul>
 </article>
@@ -385,8 +387,8 @@
 <h3>Lyrics with their timings</h3>
 <p>Framecut times your lyrics against the song. Save the result to the song spec and GP Producer builds its scenes around the sung lines.</p>
 <ol>
-<li>In Framecut, select the full-song audio clip and open <b>Import Lyrics</b>. Press <b>Use Song Spec Lyrics</b> (or <b>Use in Import Lyrics</b> in the "From the song spec" box) to fill it from the spec's Lyrics section.</li>
-<li>Once the lines are timed, press <b>Save Timed Lyrics to Song Spec</b>.</li>
+<li>In Framecut, select the full-song audio clip and open <b>Import lyrics</b>. Press <b>Use song spec lyrics</b> (or <b>Use in Import lyrics</b> in the "From the song spec" box) to fill it from the spec's Lyrics section.</li>
+<li>Once the lines are timed, press <b>Save timed lyrics to song spec</b>.</li>
 <li>In GP Producer, open the Setup tab, find "From the song spec" and press <b>Use as lyrics</b>.</li>
 </ol>
 </article>
@@ -397,7 +399,7 @@
 <ol>
 <li>In GP Producer's Production tab, press <b>Save video sequence to song spec</b>. It shows whether the saved sequence is up to date.</li>
 <li>Press <b>Add clip files…</b>, then <b>Save clips to Drive</b>, to put the clips in the song’s Google Drive folder.</li>
-<li>In Framecut, open the “From the song spec” box and press <b>Place clips from Drive…</b>, or <b>Place clips…</b> to pick the files from your computer.</li>
+<li>In Framecut’s Media tab (or the “From the song spec” box), press <b>Place clips from Drive…</b>, or <b>Place clips…</b> to pick the files from your computer. The clips go back to back at full length, ready for you to trim.</li>
 </ol>
 </article>
 <article class="handoff">
@@ -527,7 +529,7 @@
         <p>Already synced your lyrics in AuraLyrics Studio? Framecut turns each line into a text clip you can restyle, animate and move.</p>
         <ol>
           <li>Sync lyrics to your song in AuraLyrics Studio and click <b>Send to Framecut</b>.</li>
-          <li>In Framecut, select the matching Audio clip and choose <b>Import Lyrics</b>.</li>
+          <li>In Framecut, select the matching Audio clip and choose <b>Import lyrics</b>.</li>
         </ol>
       </article>
 
@@ -549,7 +551,7 @@
         <ol>
           <li>In GP Mastering, press <b>Master full song</b> and save the file.</li>
           <li>In GP Producer’s Setup tab, add it under <b>Local audio</b> to scrub through and check your lyric times. The file stays in your browser tab.</li>
-          <li>In Framecut, press <b>＋ Import media</b> and pick the same file to cut your clips over it.</li>
+          <li>In Framecut, press <b>Import media</b> and pick the same file to cut your clips over it.</li>
         </ol>
       </article>
 
