@@ -73,6 +73,9 @@
       background: color-mix(in srgb, var(--c) 16%, var(--bg));
       border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
     }
+    .icon img { display: block; width: 60%; height: 60%; }
+    .icon.art { background: none; border: 0; overflow: hidden; }   /* the tab icon already has its own tile */
+    .icon.art img { width: 100%; height: 100%; border-radius: var(--r-md); }
     .card .icon { grid-area: icon; align-self: start; }
     .card h2 { grid-area: title; align-self: end; margin: 0; font-size: var(--text-xl); line-height: 1.15; font-weight: 700; letter-spacing: -.015em; }
     .card p { grid-area: desc; align-self: start; margin: 0; color: var(--muted); font-size: var(--text-sm); line-height: 1.55; max-width: 64ch; text-wrap: pretty; }
@@ -124,13 +127,13 @@
 
   <script>
     // To add a tool, add an entry here. `url` is the live app, `repo` the GitHub repo name,
-    // `changelog` the tool's changelog. `color` picks the card colour when tools share a repo.
+    // `changelog` the tool's changelog. `icon` is the app's tab icon: an emoji, or an .svg in img/tool-icons/ (`iconFill` when the SVG draws its own tile). `color` picks the card colour when tools share a repo.
     const ORG = "gp-songtools";
     const TOOLS = [
       {
         name: "Lyricpad",
         repo: "lyricpad",
-        icon: "✍️",
+        icon: "img/tool-icons/lyricpad.svg", iconFill: true,
         description: "Write lyrics with live syllable counts, a rhyme finder (perfect, near and vowel rhymes) and a thesaurus. Songs save to your Google Drive.",
         url: "https://gp-songtools.github.io/lyricpad/",
         changelog: "https://gp-songtools.github.io/lyricpad/changelog.html"
@@ -138,7 +141,7 @@
       {
         name: "GP Blueprint",
         repo: "gp-blueprint",
-        icon: "🎨",
+        icon: "img/tool-icons/gp-blueprint.svg", iconFill: true,
         description: "Turn an artist, song or topic into Suno-ready style tags, song structure, rhyme scheme and lyrics, grounded in real audio analysis.",
         url: "https://gp-songtools.github.io/gp-blueprint/",
         changelog: "https://gp-songtools.github.io/gp-blueprint/changelog.html"
@@ -154,7 +157,7 @@
       {
         name: "Randomash",
         repo: "gp-randomash",
-        icon: "🎲",
+        icon: "🎛️",
         description: "Blend genres from 138 choices into a Lyria 3 prompt and generate clips or full songs, with vocals, stems and a dry run that costs nothing.",
         url: "https://gp-songtools.github.io/gp-randomash/",
         changelog: "https://gp-songtools.github.io/gp-randomash/changelog.html"
@@ -162,7 +165,7 @@
       {
         name: "Earprint",
         repo: "earprint",
-        icon: "👂",
+        icon: "img/tool-icons/earprint.svg",
         description: "Measure a track’s tempo, key, loudness and mood in your browser, then get an AI review with edits you can send to GP Mastering.",
         url: "https://gp-songtools.github.io/earprint/",
         changelog: "https://gp-songtools.github.io/earprint/changelog.html"
@@ -170,7 +173,7 @@
       {
         name: "GP Mastering",
         repo: "gp-master",
-        icon: "🎚️",
+        icon: "img/tool-icons/gp-master.svg",
         description: "Master songs in your browser: tone correction, compression and limiting to a loudness target, matched to reference tracks, with stem separation.",
         url: "https://gp-songtools.github.io/gp-master/",
         changelog: "https://gp-songtools.github.io/gp-master/changelog.html"
@@ -186,7 +189,7 @@
       {
         name: "GP Producer",
         repo: "gp-producer",
-        icon: "🎥",
+        icon: "img/tool-icons/gp-producer.svg", iconFill: true,
         description: "Plan an AI music video from your timed lyrics: Claude writes the treatment and a scene ledger with Google Flow prompts, and Gemini draws reference images.",
         url: "https://gp-songtools.github.io/gp-producer/",
         changelog: "https://github.com/gp-songtools/gp-producer/commits/main/"
@@ -194,7 +197,7 @@
       {
         name: "Framecut",
         repo: "framecut",
-        icon: "🎞️",
+        icon: "img/tool-icons/framecut.svg", iconFill: true,
         description: "Edit your video in the browser: a timeline with text, effects and audio visualizers, lyrics timed from LRC or Whisper, on-device background removal and export.",
         url: "https://gp-songtools.github.io/framecut/",
         changelog: "https://github.com/gp-songtools/framecut/commits/main/"
@@ -240,7 +243,13 @@
             <a class="btn ghost" target="_blank" rel="noopener">Source</a>
             <a class="btn ghost" target="_blank" rel="noopener">Changelog</a>
           </div>`;
-        li.querySelector(".icon").textContent = t.icon;
+        const ic = li.querySelector(".icon");
+        if (/\.svg$/.test(t.icon)) {   // the app's own tab icon, self-hosted in img/tool-icons/
+          const img = document.createElement("img");
+          img.src = t.icon; img.alt = ""; img.width = img.height = 32; img.decoding = "async";
+          ic.appendChild(img);
+          if (t.iconFill) ic.classList.add("art");
+        } else ic.textContent = t.icon;
         li.querySelector("h2").textContent = t.name;
         li.querySelector("p").textContent = t.description;
         const [open, src, log] = li.querySelectorAll("a");
