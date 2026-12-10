@@ -64,6 +64,7 @@
     .tool li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
     .tool .open { font-weight: 700; color: color-mix(in srgb, var(--c) 72%, var(--text)); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
     .tool .open:hover { text-decoration: underline; }
+    .tool .open:has(+ .open) { margin-right: 24px; }
     figure { margin: 0; }
     .shot { display: block; width: 100%; height: auto; border-radius: var(--r-lg); border: 1px solid var(--border); background: var(--surface); }
     .tool .shot { border-color: color-mix(in srgb, var(--c) 45%, var(--border)); }
@@ -341,10 +342,11 @@
           <li><b>Audio visualizers</b>: the 13 presets from AuraLyrics Studio, on any audio clip.</li>
           <li><b>Export</b> to MP4 or WebM, or a transparent WebM, as your browser supports. Your work is saved in this browser as you edit and offered back if the tab closes, and <b>Save project</b> keeps your media and edits in one <code translate="no">.framecut</code> file that <b>Open project</b> reads.</li>
           <li><b>From the song spec</b>: <b>Use song spec lyrics</b> or <b>Use song spec timed lyrics</b>, and <b>Save timed lyrics to song spec</b> for GP Producer. It also shows GP Producer’s Video sequence.</li>
-          <li><b>Place clips…</b> or <b>Place clips from Drive…</b> puts GP Producer’s clips on the timeline back to back, at full length and in scene order from the start of the song, muted by default. <b>Remove placed clips</b> takes them off again.</li>
+          <li><b>Place clips…</b> or <b>Place clips from Drive…</b> puts GP Producer’s clips on the timeline back to back, at full length and in scene order from the start of the song, muted by default. <b>Remove placed clips</b> takes them off again. The Framecut guide walks through this step by step.</li>
           <li><b>Save to Google Drive too</b> in the export dialog and the header <b>Drive</b> menu keep exports and project files in the song’s Google Drive folder.</li>
         </ul>
         <a class="open" href="https://gp-songtools.github.io/framecut/" target="_blank" rel="noopener">Open Framecut →</a>
+        <a class="open" href="https://gp-songtools.github.io/framecut/help.html" target="_blank" rel="noopener">Read the Framecut guide →</a>
       </div>
       <figure>
         <img class="shot" src="img/framecut.webp" width="1600" height="1000" loading="lazy" alt="Framecut editing the demo project Above the Clouds: a mountain sunrise in the dark preview with an audio visualizer along the bottom, the Media panel with Place clips…, the Inspector, and a timeline with lyric text clips, an overlay and an effect clip, an extra Video 2 track above the main video track with its cross-dissolve transitions, and the song’s waveform">
