@@ -508,7 +508,7 @@ test('title: the person may set it too', () => {
 
 // ---------- sound shared by Blueprint and the person (library 1.4.0) ----------
 test('sound: GP Blueprint and the person may write it, other tools may not', () => {
-  assert.strictEqual(S.VERSION, '1.4.0');
+  assert.strictEqual(S.VERSION, '1.5.0');
   const d = S.parse(mk('', sec('Style', 'x')));
   S.setSection(d, 'sound', 'dusty boom-bap loop, 90 BPM', { by: 'gp-blueprint' });
   assert.strictEqual(S.section(S.parse(S.serialize(d)), 'sound').body.trim(), 'dusty boom-bap loop, 90 BPM');
@@ -522,7 +522,7 @@ test('sound: GP Blueprint and the person may write it, other tools may not', () 
 test('mozart-style: Blueprint owns it, it sits right after Style', () => {
   const ids = S.SECTIONS.map((x) => x.id);
   assert.strictEqual(ids.indexOf('mozart-style'), ids.indexOf('style') + 1);
-  assert.strictEqual(ids.indexOf('negative-style'), ids.indexOf('mozart-style') + 1);
+  assert.strictEqual(ids.indexOf('ace-step-style'), ids.indexOf('mozart-style') + 1); // library 1.5.0 slots ACE-Step style in between
   const d = S.parse(mk('', sec('Style', 'x') + sec('Structure', 'y')));
   S.setSection(d, 'mozart-style', 'hans prompt', { by: 'gp-blueprint' });
   const t = S.serialize(d);
@@ -542,5 +542,28 @@ test('mozart-style: no Suno-only rules (no Style needed, negative-style still ne
   bad(mk('', sec('Mozart AI style', 'x') + sec('Negative style', 'no drums')), 'negative-style');
 });
 
+
+// ---------- ace-step-style (library 1.5.0) ----------
+test('ace-step-style: Blueprint owns it, it sits right after Mozart AI style', () => {
+  const ids = S.SECTIONS.map((s) => s.id);
+  assert.strictEqual(ids.indexOf('ace-step-style'), ids.indexOf('mozart-style') + 1);
+  assert.strictEqual(ids.indexOf('negative-style'), ids.indexOf('ace-step-style') + 1);
+  const d = S.parse(mk('', ''));
+  S.setSection(d, 'ace-step-style', 'synth pop, female vocal', { by: 'gp-blueprint' });
+  const t = S.serialize(d);
+  assert.ok(t.indexOf('## ACE-Step style') > -1);
+  assert.strictEqual(S.section(S.parse(t), 'ace-step-style').body.trim(), 'synth pop, female vocal');
+  assert.throws(() => S.setSection(d, 'ace-step-style', 'x', { by: 'lyricpad' }));
+});
+test('ace-step-style: 400-character limit names ACE-Step', () => {
+  good(mk('', sec('ACE-Step style', rep('a', 400))));
+  const o = S.validate(S.parse(mk('', sec('ACE-Step style', rep('a', 401))))).filter((x) => x.level === 'error');
+  assert.deepStrictEqual(o.map((x) => x.field), ['ace-step-style']);
+  assert.match(o[0].message, /ACE-Step allows 400/);
+});
+test('ace-step-style: no Suno-only rules (no Style needed, negative-style still needs Style)', () => {
+  good(mk('', sec('ACE-Step style', 'synth pop, warm')));
+  bad(mk('', sec('ACE-Step style', 'x') + sec('Negative style', 'no drums')), 'negative-style');
+});
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed) process.exit(1);

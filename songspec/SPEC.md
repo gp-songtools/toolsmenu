@@ -67,6 +67,7 @@ Title: Paper Lanterns
 | `## Analysis` | Earprint | Its "Copy for Idea Wizard" text: `Earprint analysis` then `Label: value` lines | — |
 | `## Style` | GP Blueprint | The style prompt | 1000 |
 | `## Mozart AI style` | GP Blueprint | A Hans 2.0 prompt for Mozart AI, same musical content as Style. **Never sent to Suno**; a tool that makes the song with Mozart AI sends this instead of Style | 1000 |
+| `## ACE-Step style` | GP Blueprint | The ACE-Step 1.5 prompt: 8 to 15 comma-separated tags, same musical content as Style. **Never sent to Suno**; a tool that makes the song with ACE-Step sends this instead of Style | 400 |
 | `## Negative style` | you | Styles to avoid, comma-separated | 1000 |
 | `## Structure` | GP Blueprint | A structure in the `structure-format.md` format | — |
 | `## Stems` | GP Blueprint | `group \|\| prompt` lines | — |
@@ -116,7 +117,7 @@ No dependency below is required. Every tool works the same as today when a secti
 
 | Tool | Writes | Can read | When it's there | When it's missing |
 |---|---|---|---|---|
-| GP Blueprint | Style, Mozart AI style, Structure, Stems, Sound, Reference; `bpm`, `key`, `bpm_key_by` when its "Set the song's BPM and key" option is ticked (on by default) | Idea, Lyrics, Analysis | Topic box starts from Idea's `Topic:`. Lyrics can be used as reference lyrics. Analysis is added to the prompt as reference. | You type the inputs, as now |
+| GP Blueprint | Style, Mozart AI style, ACE-Step style, Structure, Stems, Sound, Reference; `bpm`, `key`, `bpm_key_by` when its "Set the song's BPM and key" option is ticked (on by default) | Idea, Lyrics, Analysis | Topic box starts from Idea's `Topic:`. Lyrics can be used as reference lyrics. Analysis is added to the prompt as reference. | You type the inputs, as now |
 | Lyricpad | Lyrics (with tags), `title` | Structure, Idea structure, Idea | Shows "Use structure from: Idea Wizard / GP Blueprint", defaulting to the newest structure that isn't out of date. Topic/feel starts from Idea. Title starts from Idea's `Title:` when empty. | Paste a structure and type a topic, as now |
 | Idea Wizard | Idea, Idea structure | Style, Structure, Analysis | Fills its style, structure and track-analysis boxes | You paste them, as now |
 | Earprint | Analysis; `bpm`, `key`, `bpm_key_by` only when its "Also set the song's BPM and key" option is ticked (off by default) | Lyrics | Fills its lyrics box (tags stripped) | You paste lyrics, or leave them out, as now |
@@ -185,7 +186,7 @@ Framecut and GP Producer show the shared Song spec panel like the other tools. *
 ## 6. Validation
 
 - `node songspec.js validate file.songspec.md` lists every error and warning, and exits with 1 on errors.
-- Errors are anything that breaks a Suno limit or range (or Mozart AI's, for Mozart AI style), plus duplicate keys or sections and a wrong `schema_version`.
+- Errors are anything that breaks a Suno limit or range (or Mozart AI's, for Mozart AI style, or ACE-Step's, for ACE-Step style), plus duplicate keys or sections and a wrong `schema_version`.
 - Warnings are out-of-date sections, unknown keys or sections, lyrics without section tags, and `voice_id` with `instrumental: true`.
 
 ## 7. Changing the format
@@ -242,3 +243,4 @@ A tool with its own Google sign-in can hand its token to songdrive with `configu
 - **songdrive 1.1.0 (additive):** `configure({ auth })` lets a tool use its own Google sign-in instead of the built-in one (`token()`, `signIn(opts)`, optional `signOut()`); new `move`, `rename`, `trash`, `findFolder(parentId, name)` and `children(folderId, {foldersOnly, filesOnly, q})`. Nothing changes for tools that don't use them. The song spec library stays 1.2.0.
 - **Library 1.3.0 (schema 1, additive):** added the `Mozart AI style` section (`mozart-style`, GP Blueprint, up to 1000 characters), right after Style. It holds a Hans 2.0 prompt for Mozart AI and is never sent to Suno; Suno-only rules (Negative style needs a Style) don't apply to it. Older copies keep it as an unknown section, unchanged.
 - **Library 1.4.0 (schema 1, additive):** GP Blueprint may now write `Sound` as well as you (it writes a loop description of the song on every run). A Sound section from a Randomash loop file is replaced by Blueprint's without asking.
+- **Library 1.5.0 (schema 1, additive):** added the `ACE-Step style` section (`ace-step-style`, GP Blueprint, up to 400 characters), right after Mozart AI style. It holds GP Blueprint's ACE-Step 1.5 prompt (8 to 15 comma-separated tags) and is never sent to Suno; Suno-only rules (Negative style needs a Style) don't apply to it. Older copies keep it as an unknown section, unchanged.
