@@ -404,7 +404,7 @@ const TL = '[00:12.40] Your name still glows\n[00:16.85] A message never sent';
 const VS = '[00:00.00] 01_Intro_0-12.mp4\n[00:12.00] 02_Verse1_12-26.mp4\n[00:26.00] 03_Verse1A_26-39.mp4';
 test('new sections sit after lyrics and before sound, in order', () => {
   const ids = S.summary(S.parse(EXAMPLE)).map((r) => r.id);
-  assert.deepStrictEqual(ids.slice(ids.indexOf('lyrics'), ids.indexOf('sound') + 1), ['lyrics', 'mozart-lyrics', 'timed-lyrics', 'video-sequence', 'sound']);
+  assert.deepStrictEqual(ids.slice(ids.indexOf('lyrics'), ids.indexOf('sound') + 1), ['lyrics', 'mozart-lyrics', 'ace-step-lyrics', 'timed-lyrics', 'video-sequence', 'sound']);
   assert.strictEqual(S.SECTIONS.find((s) => s.id === 'timed-lyrics').owner, 'framecut');
   assert.strictEqual(S.SECTIONS.find((s) => s.id === 'video-sequence').owner, 'gp-producer');
 });
@@ -508,7 +508,7 @@ test('title: the person may set it too', () => {
 
 // ---------- sound shared by Blueprint and the person (library 1.4.0) ----------
 test('sound: GP Blueprint and the person may write it, other tools may not', () => {
-  assert.strictEqual(S.VERSION, '1.7.0');
+  assert.strictEqual(S.VERSION, '1.8.0');
   const d = S.parse(mk('', sec('Style', 'x')));
   S.setSection(d, 'sound', 'dusty boom-bap loop, 90 BPM', { by: 'gp-blueprint' });
   assert.strictEqual(S.section(S.parse(S.serialize(d)), 'sound').body.trim(), 'dusty boom-bap loop, 90 BPM');
@@ -567,13 +567,15 @@ test('ace-step-style: no Suno-only rules (no Style needed, negative-style still 
 });
 
 // ---------- mozart-lyrics (1.6.0) and ace-step-structure (1.7.0) ----------
-test('mozart-lyrics: Blueprint owns it, it sits right after Lyrics', () => {
+test('mozart-lyrics: Blueprint and Lyricpad write it, it sits right after Lyrics', () => {
   const ids = S.SECTIONS.map((s) => s.id);
   assert.strictEqual(ids.indexOf('mozart-lyrics'), ids.indexOf('lyrics') + 1);
   const d = S.parse(mk('', ''));
   S.setSection(d, 'mozart-lyrics', '[VERSE]\nla', { by: 'gp-blueprint' });
   assert.strictEqual(S.section(S.parse(S.serialize(d)), 'mozart-lyrics').body.trim(), '[VERSE]\nla');
-  assert.throws(() => S.setSection(d, 'mozart-lyrics', 'x', { by: 'lyricpad' }));
+  S.setSection(d, 'mozart-lyrics', '[VERSE]\nlyricpad', { by: 'lyricpad' });
+  assert.strictEqual(S.section(d, 'mozart-lyrics').body.trim(), '[VERSE]\nlyricpad');
+  assert.throws(() => S.setSection(d, 'mozart-lyrics', 'x', { by: 'framecut' }));
 });
 test('mozart-lyrics: 3000-character limit names Mozart AI', () => {
   good(mk('', sec('Mozart AI lyrics', rep('a', 3000))));
@@ -581,16 +583,25 @@ test('mozart-lyrics: 3000-character limit names Mozart AI', () => {
   assert.deepStrictEqual(o.map((x) => x.field), ['mozart-lyrics']);
   assert.match(o[0].message, /Mozart AI allows 3000/);
 });
-test('ace-step-structure: Blueprint owns it, it sits right after Structure, and there is no ACE-Step lyrics section', () => {
+test('ace-step-structure: Blueprint owns it, it sits right after Structure, ', () => {
   const ids = S.SECTIONS.map((s) => s.id);
   assert.strictEqual(ids.indexOf('ace-step-structure'), ids.indexOf('structure') + 1);
-  assert.ok(!ids.includes('ace-step-lyrics'));
   const d = S.parse(mk('', ''));
   S.setSection(d, 'ace-step-structure', '[Intro - ambient]\n[Verse 1 - sparse]\n[Chorus - explosive]', { by: 'gp-blueprint' });
   const t = S.serialize(d);
   assert.ok(t.indexOf('## ACE-Step structure') > -1);
   assert.strictEqual(S.section(S.parse(t), 'ace-step-structure').body.trim(), '[Intro - ambient]\n[Verse 1 - sparse]\n[Chorus - explosive]');
   assert.throws(() => S.setSection(d, 'ace-step-structure', 'x', { by: 'lyricpad' }));
+});
+test('ace-step-lyrics (1.8.0): Blueprint and Lyricpad write it, right after Mozart AI lyrics, no limit', () => {
+  const ids = S.SECTIONS.map((s) => s.id);
+  assert.strictEqual(ids.indexOf('ace-step-lyrics'), ids.indexOf('mozart-lyrics') + 1);
+  const d = S.parse(mk('', ''));
+  S.setSection(d, 'ace-step-lyrics', '[Verse - soft]\nla', { by: 'lyricpad' });
+  S.setSection(d, 'ace-step-lyrics', '[Verse - soft]\nla2', { by: 'gp-blueprint' });
+  assert.strictEqual(S.section(S.parse(S.serialize(d)), 'ace-step-lyrics').body.trim(), '[Verse - soft]\nla2');
+  assert.throws(() => S.setSection(d, 'ace-step-lyrics', 'x', { by: 'framecut' }));
+  good(mk('', sec('ACE-Step lyrics', rep('a', 6000))));
 });
 test('ace-step-structure: no Suno-only rules', () => {
   good(mk('', sec('ACE-Step structure', '[Intro]\n[Chorus - big]')));
