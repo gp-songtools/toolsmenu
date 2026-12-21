@@ -63,6 +63,7 @@ The tool colours are the categorical palette for anything chart-like: the hero s
 | GP Producer | `--pr` | `#F87171` | `#CE2222` | 6.1 / 5.4 |
 | Framecut | `--fc` | `#38BDF8` | `#0369A1` | 7.9 / 5.9 |
 | Spec to Suno | `--ss` | `#22C55E` | `#15803D` | 7.4 / 5.0 |
+| BangerMash | `--bm` | `#A3E635` | `#4D7C0F` | 11.2 / 5.0 |
 | Neutral / other | `--gen` | `#A3ADC2` | `#4B5068` | 7.5 / 7.9 |
 
 Rules (from the skill's chart guidance):
@@ -70,7 +71,7 @@ Rules (from the skill's chart guidance):
 - Never let colour carry meaning alone: every coloured element sits next to the tool's name.
 - Text on a filled tool colour: `#0F0F23` in dark mode (6.8:1 or better), `#FFFFFF` in light mode (4.6:1 or better).
 - Tints: mix the tool colour into the surface (`color-mix(in srgb, var(--c) 10–16%, var(--surface))`) for clip backgrounds; 40–55% for their outlines.
-- For a sequential scale (one measure, low to high), step from `--border` through `--primary` to `--accent`. The ten tool hues are already close to the limit of what people can tell apart (coral `--pr` sits near pink `--ep` and orange `--lp`; sky `--fc` near blue `--iw`), so the tool colour always sits next to the tool's name. For a chart with more than 8 categories, use a bar chart with direct labels instead of more hues.
+- For a sequential scale (one measure, low to high), step from `--border` through `--primary` to `--accent`. The eleven tool hues are already close to the limit of what people can tell apart (coral `--pr` sits near pink `--ep` and orange `--lp`; sky `--fc` near blue `--iw`; lime `--bm` near green `--ss`), so the tool colour always sits next to the tool's name. For a chart with more than 8 categories, use a bar chart with direct labels instead of more hues.
 - Gridlines use `--border`; values and axis labels use the body font (see 4).
 
 ## 4. Typography

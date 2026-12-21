@@ -59,6 +59,7 @@
   --pr: #f87171;   /* GP Producer */
   --fc: #38bdf8;   /* Framecut */
   --ss: #22c55e;   /* Spec to Suno */
+  --bm: #a3e635;   /* BangerMash */
   --gen: #a3adc2;  /* your generator / neutral */
   --on-tool: #0f0f23; /* text on a filled tool colour */
 
@@ -119,6 +120,7 @@
     --pr: #ce2222;
     --fc: #0369a1;
     --ss: #15803d;
+    --bm: #4d7c0f;
     --gen: #4b5068;
     --on-tool: #ffffff;
   }

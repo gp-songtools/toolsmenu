@@ -66,6 +66,7 @@
     .card[data-repo="gp-producer"] { --c: var(--pr); }
     .card[data-repo="framecut"] { --c: var(--fc); }
     .card[data-repo="toolsmenu"] { --c: var(--ss); }
+    .card[data-repo="bangermash"] { --c: var(--bm); }
     .card[data-repo="penprint"] { --c: var(--gen); }
     .icon {
       display: grid; place-items: center; width: 56px; height: 56px;
@@ -127,7 +128,7 @@
 
   <script>
     // To add a tool, add an entry here. `url` is the live app, `repo` the GitHub repo name,
-    // `changelog` the tool's changelog. `icon` is the app's tab icon: an emoji, or an .svg in img/tool-icons/ (`iconFill` when the SVG draws its own tile). `color` picks the card colour when tools share a repo.
+    // `changelog` the tool's changelog. `icon` is the app's tab icon: an emoji, or an .svg in img/tool-icons/ (`iconFill` when the SVG draws its own tile). `color` picks the card colour when tools share a repo. `source: false` drops the Source button (private repo).
     const ORG = "gp-songtools";
     const TOOLS = [
       {
@@ -211,6 +212,16 @@
         changelog: "https://github.com/gp-songtools/toolsmenu/commits/main/songspec/spec-to-suno"
       },
       {
+        name: "BangerMash",
+        repo: "ai_music_hub",
+        color: "bangermash",
+        source: false,
+        icon: "🫯",
+        description: "Mash up two Suno songs: one of yours with a random song you liked, another of yours or a pasted link, then review the exact request and its cost before sending.",
+        url: "https://ai-music-hub.pcarenza.workers.dev/bangermash",
+        changelog: "https://ai-music-hub.pcarenza.workers.dev/"
+      },
+      {
         name: "Penprint",
         repo: "toolsmenu",
         color: "penprint",
@@ -252,11 +263,15 @@
         } else ic.textContent = t.icon;
         li.querySelector("h2").textContent = t.name;
         li.querySelector("p").textContent = t.description;
-        const [open, src, log] = li.querySelectorAll("a");
+        const [open, src, log] = t.source === false
+          ? (() => { const [o, s, l] = li.querySelectorAll("a"); s.remove(); return [o, null, l]; })()
+          : li.querySelectorAll("a");
         open.href = t.url;
         open.setAttribute("aria-label", `Open ${t.name}`);
-        src.href = `https://github.com/${ORG}/${t.repo}`;
-        src.setAttribute("aria-label", `${t.name} source on GitHub`);
+        if (src) {
+          src.href = `https://github.com/${ORG}/${t.repo}`;
+          src.setAttribute("aria-label", `${t.name} source on GitHub`);
+        }
         log.href = t.changelog;
         log.setAttribute("aria-label", `${t.name} changelog`);
         list.appendChild(li);
@@ -268,7 +283,7 @@
     // Decorative spectrum in the tool colours (one band per tool, fixed shape, drawn once).
     (function spectrum() {
       const el = document.getElementById("spectrum");
-      const vars = { lyricpad: "lp", "gp-blueprint": "bp", ideawizard: "iw", "gp-randomash": "rm", earprint: "ep", "gp-master": "gm", "auralyrics-studio": "al", "gp-producer": "pr", framecut: "fc", toolsmenu: "ss", penprint: "gen" };
+      const vars = { lyricpad: "lp", "gp-blueprint": "bp", ideawizard: "iw", "gp-randomash": "rm", earprint: "ep", "gp-master": "gm", "auralyrics-studio": "al", "gp-producer": "pr", framecut: "fc", toolsmenu: "ss", bangermash: "bm", penprint: "gen" };
       const per = 7, n = TOOLS.length * per;
       for (let i = 0; i < n; i++) {
         const x = i / n;
